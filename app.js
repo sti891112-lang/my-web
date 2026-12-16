@@ -77,6 +77,9 @@ function startForum() {
   function getJobIcon(jobStr) { return jobStr ? jobStr.split(' ').at(0) : '⚔️'; }
   function renderAuthorBadge(user, job, titleTag) {
     const wrap = el('span');
+     wrap.style.cursor = 'pointer';
+ wrap.title = '點擊查看 ' + user + ' 的名片、簽名檔與歷史發文';
+ wrap.onclick = (e) => { e.stopPropagation(); if (typeof openUserProfile === 'function') openUserProfile(user, job, titleTag); };
     wrap.appendChild(el('span', '', getJobIcon(job) + ' ' + user));
     if (user === ADMIN_ID) {
       const adm = el('span', 'title-tag', '🛡️ 網站管理員');
@@ -115,6 +118,10 @@ function startForum() {
         alert('✨ 新造型已儲存並同步至雲端！');
       });
       sideBox.appendChild(wardBtn);
+      const profBtn = el('button', 'btn-sub', '📜 我的歷史發文 / 簽名檔');
+profBtn.style.cssText = 'width:100%;margin-top:4px';
+profBtn.onclick = () => { if (typeof openUserProfile === 'function') openUserProfile(curUser.user, curUser.job, curUser.titleTag); };
+sideBox.appendChild(profBtn);
       const editBtn = el('button', 'btn-sub', '✏️ 修改職業 / 稱號');
       editBtn.style.cssText = 'width:100%;margin-top:4px';
       editBtn.onclick = openLoginModal;
@@ -535,4 +542,5 @@ audioEl.play();
 };
 updateAuthUI();
 renderList();
+window.getForumState = () => ({ posts: posts, curUser: curUser, db: db, openPost: openPost, saveAuth: saveAuth, updateAuthUI: updateAuthUI });
 }
