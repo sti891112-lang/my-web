@@ -1,40 +1,40 @@
 const AV_HAIR = {
-  elsword: { name: "⚔️ 艾索德・熱血紅短髮", color: "#d32f2f", eye: "#e53935", style: "spiky" },
-  aisha:   { name: "🔮 愛莎・紫羅蘭雙馬尾", color: "#7b1fa2", eye: "#8e24aa", style: "twintail" },
-  rena:    { name: "🏹 蕾娜・精靈翡翠長髮", color: "#2e7d32", eye: "#43a047", style: "long" },
-  raven:   { name: "🔥 雷文・黑銀狂鋒短髮", color: "#263238", eye: "#ff6f00", style: "raven" },
-  eve:     { name: "⚙️ 伊芙・納斯德銀白長髮", color: "#eceff1", eye: "#d81b60", style: "long" },
-  chung:   { name: "🔫 澄・白金王子短髮",   color: "#fbc02d", eye: "#0288d1", style: "bob" },
-  ara:     { name: "🦊 艾拉・黑曜姬長髮",   color: "#1a1a1a", eye: "#e65100", style: "long" },
-  add:     { name: "⚡ Add・瘋狂銀紫亂髮",  color: "#cfd8dc", eye: "#6a1b9a", style: "spiky" },
-  luciel:  { name: "👑 露／希爾・夢幻水藍髮", color: "#0288d1", eye: "#c2185b", style: "twintail" }
+  elsword: { name: "⚔️ 艾索德・熱血紅短髮", c1: "#ff5252", c2: "#b71c1c", eye: "#d32f2f", style: "spiky" },
+  aisha:   { name: "🔮 愛莎・紫羅蘭雙馬尾", c1: "#ba68c8", c2: "#4a148c", eye: "#7b1fa2", style: "twintail" },
+  rena:    { name: "🏹 蕾娜・精靈翡翠長髮", c1: "#66bb6a", c2: "#1b5e20", eye: "#2e7d32", style: "long" },
+  raven:   { name: "🔥 雷文・黑銀狂鋒短髮", c1: "#546e7a", c2: "#1c313a", eye: "#ff6f00", style: "raven" },
+  eve:     { name: "⚙️ 伊芙・納斯德銀白長髮", c1: "#ffffff", c2: "#b0bec5", eye: "#d81b60", style: "long" },
+  chung:   { name: "🔫 澄・白金王子短髮",   c1: "#fff176", c2: "#f57f17", eye: "#0288d1", style: "bob" },
+  ara:     { name: "🦊 艾拉・黑曜姬長髮",   c1: "#424242", c2: "#121212", eye: "#e65100", style: "long" },
+  add:     { name: "⚡ Add・瘋狂銀紫亂髮",  c1: "#eceff1", c2: "#90a4ae", eye: "#6a1b9a", style: "spiky" },
+  luciel:  { name: "👑 露／希爾・夢幻水藍髮", c1: "#4fc3f7", c2: "#01579b", eye: "#c2185b", style: "twintail" }
 };
 
 const AV_TOP = {
-  novice:    { name: "冒險者褐金皮甲上衣", main: "#a1887f", inner: "#3e2723", trim: "#ffd54f" },
-  archangel: { name: "✨ 弧光天使聖殿白金甲", main: "#ffffff", inner: "#ffe082", trim: "#ffb300" },
-  maid:      { name: "🖤 皇家僕役黑執事燕尾", main: "#212121", inner: "#ffffff", trim: "#bdbdbd" },
-  perki:     { name: "🔥 佩爾奇薩斯火龍重甲", main: "#8e0000", inner: "#212121", trim: "#ff6f00" },
-  shadow:    { name: "💜 暗影惡魔紫魅禮服",   main: "#4a148c", inner: "#1a1a1a", trim: "#e040fb" },
-  school:    { name: "🎀 艾里奧斯學院水手服", main: "#1565c0", inner: "#ffffff", trim: "#d32f2f" }
+  novice:    { name: "冒險者褐金皮甲夾克", c1: "#d7ccc8", c2: "#6d4c41", inner: "#3e2723", trim: "#ffb300" },
+  archangel: { name: "✨ 弧光天使聖殿白金甲", c1: "#ffffff", c2: "#cfd8dc", inner: "#ffe082", trim: "#ff8f00" },
+  maid:      { name: "🖤 皇家僕役黑執事燕尾", c1: "#424242", c2: "#121212", inner: "#ffffff", trim: "#b0bec5" },
+  perki:     { name: "🔥 佩爾奇薩斯火龍重甲", c1: "#e53935", c2: "#4a0000", inner: "#212121", trim: "#ff6f00" },
+  shadow:    { name: "💜 暗影惡魔紫魅禮服",   c1: "#8e24aa", c2: "#311b92", inner: "#1a1a1a", trim: "#ea80fc" },
+  school:    { name: "🎀 艾里奧斯學院水手服", c1: "#1e88e5", c2: "#0d47a1", inner: "#ffffff", trim: "#e53935" }
 };
 
 const AV_BOTTOM = {
-  novice:    { name: "冒險者深褐長褲",   color: "#4e342e", boot: "#6d4c41" },
-  archangel: { name: "✨ 弧光天使聖白戰裙褲", color: "#f5f5f5", boot: "#ffd54f" },
-  maid:      { name: "🖤 皇家僕役修身西裝褲", color: "#1a1a1a", boot: "#212121" },
-  perki:     { name: "🔥 火龍鱗片黑紅戰靴褲", color: "#263238", boot: "#b71c1c" },
-  shadow:    { name: "💜 暗影惡魔紫黑長靴褲", color: "#311b92", boot: "#1a1a1a" },
-  school:    { name: "🎀 學院格紋百褶／長褲", color: "#1a237e", boot: "#3e2723" }
+  novice:    { name: "冒險者深褐皮褲長靴", c1: "#6d4c41", c2: "#3e2723", boot1: "#8d6e63", boot2: "#3e2723" },
+  archangel: { name: "✨ 弧光天使聖白戰靴", c1: "#eceff1", c2: "#b0bec5", boot1: "#ffe082", boot2: "#ff8f00" },
+  maid:      { name: "🖤 皇家僕役修身西裝褲", c1: "#37474f", c2: "#102027", boot1: "#424242", boot2: "#121212" },
+  perki:     { name: "🔥 火龍鱗片黑紅重戰靴", c1: "#37474f", c2: "#102027", boot1: "#d32f2f", boot2: "#4a0000" },
+  shadow:    { name: "💜 暗影惡魔紫黑長靴", c1: "#4a148c", c2: "#1a0033", boot1: "#37474f", boot2: "#102027" },
+  school:    { name: "🎀 學院深藍長褲皮靴", c1: "#283593", c2: "#0d1642", boot1: "#5d4037", boot2: "#260e04" }
 };
 
 const AV_WEAPON = {
-  none:     { name: "徒手（無武器）" },
-  sword:    { name: "🗡️ 經典精鋼短劍" },
-  firesword:{ name: "🔥 佩爾奇薩斯・火龍大劍" },
-  staff:    { name: "🔮 虛無公主・星辰法杖" },
-  scythe:   { name: "🌙 暗影惡魔・死神鐮刀" },
-  nasodhand:{ name: "🦾 雷文・納斯德烈焰鬼手" }
+  none:      { name: "徒手（無武器）" },
+  sword:     { name: "🗡️ 經典精鋼騎士短劍" },
+  firesword: { name: "🔥 佩爾奇薩斯・火龍大劍" },
+  staff:     { name: "🔮 虛無公主・星辰法杖" },
+  scythe:    { name: "🌙 暗影惡魔・死神鐮刀" },
+  nasodhand: { name: "🦾 雷文・納斯德烈焰鬼手" }
 };
 
 const AV_HEAD_TOP = {
@@ -46,17 +46,17 @@ const AV_HEAD_TOP = {
 };
 
 const AV_FACE = {
-  none:  { name: "無中/下段臉飾" },
-  glasses:{ name: "👓 中段：知性黑框眼鏡" },
-  mask:  { name: "😷 下段：萌貓咪口罩" },
-  blush: { name: "💖 中段：害羞紅暈貼紙" }
+  none:    { name: "無中/下段臉飾" },
+  glasses: { name: "👓 中段：知性銀框眼鏡" },
+  mask:    { name: "😷 下段：萌貓咪口罩" },
+  blush:   { name: "💖 中段：害羞紅暈貼紙" }
 };
 
 const AV_PET = {
-  none:  { name: "無攜帶寵物" },
-  slime: { name: "🩷 粉紅波利史萊姆" },
-  fox:   { name: "🦊 迷你九尾小銀狐" },
-  dragon:{ name: "🐉 迷你貪欲小火龍" }
+  none:   { name: "無攜帶寵物" },
+  slime:  { name: "🩷 粉紅波利史萊姆" },
+  fox:    { name: "🦊 迷你九尾小銀狐" },
+  dragon: { name: "🐉 迷你貪欲小火龍" }
 };
 
 const AV_MOOD = {
@@ -74,10 +74,10 @@ const AV_MOUNT = {
 };
 
 const AV_BK = {
-  meadow: { name: "🌤️ 魔奇村莊・藍天綠草地", sky1: "#64b5f6", sky2: "#e3f2fd", ground: "#66bb6a" },
-  fire:   { name: "🌋 佩爾奇薩斯・赤紅龍巢", sky1: "#b71c1c", sky2: "#ff8a65", ground: "#3e2723" },
-  night:  { name: "🌌 艾德夜空・星光庭園",   sky1: "#1a237e", sky2: "#5c6bc0", ground: "#263238" },
-  sakura: { name: "🌸 無名懷舊・粉櫻花海",   sky1: "#f48fb1", sky2: "#fce4ec", ground: "#81c784" }
+  meadow: { name: "🌤️ 魔奇村莊・藍天綠草地", sky1: "#29b6f6", sky2: "#e1f5fe", g1: "#81c784", g2: "#2e7d32" },
+  fire:   { name: "🌋 佩爾奇薩斯・赤紅龍巢", sky1: "#b71c1c", sky2: "#ff8a65", g1: "#5d4037", g2: "#260e04" },
+  night:  { name: "🌌 艾德夜空・星光庭園",   sky1: "#1a237e", sky2: "#5c6bc0", g1: "#37474f", g2: "#102027" },
+  sakura: { name: "🌸 無名懷舊・粉櫻花海",   sky1: "#f06292", sky2: "#fce4ec", g1: "#a5d6a7", g2: "#388e3c" }
 };
 
 const AV_EF = {
@@ -101,6 +101,13 @@ function createSvgEl(tag, attrs) {
   for (const k in attrs) el.setAttribute(k, attrs[k]);
   return el;
 }
+
+function addLinearGrad(defs, id, c1, c2, x2, y2) {
+  const g = createSvgEl("linearGradient", { id: id, x1: "0%", y1: "0%", x2: x2 || "100%", y2: y2 || "100%" });
+  g.appendChild(createSvgEl("stop", { offset: "0%", "stop-color": c1 }));
+  g.appendChild(createSvgEl("stop", { offset: "100%", "stop-color": c2 }));
+  defs.appendChild(g);
+}
 function renderAvatarSVG(avData, jobStr, sizePx) {
   const av = Object.assign(getDefaultAvatar(jobStr), avData || new Object());
   const h = Reflect.get(AV_HAIR, av.hair) || AV_HAIR.elsword;
@@ -109,142 +116,170 @@ function renderAvatarSVG(avData, jobStr, sizePx) {
   const bk = Reflect.get(AV_BK, av.bk) || AV_BK.meadow;
   const m = Reflect.get(AV_MOOD, av.mood) || AV_MOOD.none;
 
-  const w = sizePx || 64;
-  const hPx = Math.round(w * 1.25);
-  const svg = createSvgEl("svg", { viewBox: "0 0 120 150", width: w, height: hPx });
-  svg.style.cssText = "border:1px solid #8e0000;border-radius:4px;background:" + bk.sky1 + ";flex-shrink:0;display:block";
+  const uid = "av" + Math.floor(Math.random() * 999999);
+  const w = sizePx || 68;
+  const hPx = Math.round(w * 1.28);
+  const svg = createSvgEl("svg", { viewBox: "0 0 120 154", width: w, height: hPx });
+  svg.style.cssText = "border:1px solid #6d4c41;border-radius:3px;box-shadow:1px 1px 3px rgba(0,0,0,.25);flex-shrink:0;display:block";
 
-  // 1. BK 場景風光（天空＋白雲＋遠山＋草地）
-  svg.appendChild(createSvgEl("rect", { x: "0", y: "0", width: "120", height: "105", fill: bk.sky1 }));
-  svg.appendChild(createSvgEl("rect", { x: "0", y: "55", width: "120", height: "50", fill: bk.sky2, opacity: "0.7" }));
-  svg.appendChild(createSvgEl("ellipse", { cx: "28", cy: "22", rx: "18", ry: "7", fill: "#ffffff", opacity: "0.6" }));
-  svg.appendChild(createSvgEl("ellipse", { cx: "92", cy: "30", rx: "20", ry: "8", fill: "#ffffff", opacity: "0.5" }));
-  svg.appendChild(createSvgEl("path", { d: "M0,105 Q60,92 120,105 L120,150 L0,150 Z", fill: bk.ground }));
+  // 建立 2.5D 立體光影漸層定義
+  const defs = createSvgEl("defs");
+  addLinearGrad(defs, uid + "sky", bk.sky1, bk.sky2, "0%", "100%");
+  addLinearGrad(defs, uid + "gnd", bk.g1, bk.g2, "0%", "100%");
+  addLinearGrad(defs, uid + "skin", "#fff0db", "#e0a97d", "100%", "100%");
+  addLinearGrad(defs, uid + "hair", h.c1, h.c2, "20%", "100%");
+  addLinearGrad(defs, uid + "top", t.c1, t.c2, "100%", "100%");
+  addLinearGrad(defs, uid + "btm", btm.c1, btm.c2, "100%", "0%");
+  addLinearGrad(defs, uid + "boot", btm.boot1, btm.boot2, "100%", "100%");
+  addLinearGrad(defs, uid + "wing", "#546e7a", "#1c313a", "0%", "100%");
+  addLinearGrad(defs, uid + "slime", "#ff80ab", "#ad1457", "20%", "100%");
+  svg.appendChild(defs);
 
-  // 2. 騎乘工具層（後方馬身/機車）
+  // 1. BK 場景風光（漸層天空、蓬鬆白雲、遠山與立體草坡）
+  svg.appendChild(createSvgEl("rect", { x: "0", y: "0", width: "120", height: "110", fill: "url(#" + uid + "sky)" }));
+  svg.appendChild(createSvgEl("path", { d: "M10,25 Q22,12 36,20 Q48,14 56,25 Z", fill: "#ffffff", opacity: "0.75" }));
+  svg.appendChild(createSvgEl("path", { d: "M72,34 Q86,22 100,30 Q112,26 116,35 Z", fill: "#ffffff", opacity: "0.6" }));
+  svg.appendChild(createSvgEl("path", { d: "M0,104 Q35,94 75,102 Q100,106 120,98 L120,154 L0,154 Z", fill: "url(#" + uid + "gnd)" }));
+
+  // 腳底地面立體投影
+  svg.appendChild(createSvgEl("ellipse", { cx: "60", cy: "140", rx: "24", ry: "5", fill: "#000000", opacity: "0.28" }));
+
+  // 2. 騎乘工具層（立體駿馬 / 機車）
   if (av.mount === "horse") {
-    svg.appendChild(createSvgEl("ellipse", { cx: "60", cy: "112", rx: "34", ry: "16", fill: "#f5f5f5", stroke: "#bdbdbd", "stroke-width": "1.5" }));
-    svg.appendChild(createSvgEl("path", { d: "M84,106 L96,78 L106,84 L92,114 Z", fill: "#ffffff", stroke: "#bdbdbd", "stroke-width": "1.2" }));
-    svg.appendChild(createSvgEl("rect", { x: "36", y: "122", width: "5", height: "20", fill: "#e0e0e0" }));
-    svg.appendChild(createSvgEl("rect", { x: "78", y: "122", width: "5", height: "20", fill: "#e0e0e0" }));
+    svg.appendChild(createSvgEl("ellipse", { cx: "62", cy: "114", rx: "34", ry: "15", fill: "#eceff1", stroke: "#78909c", "stroke-width": "1.2" }));
+    svg.appendChild(createSvgEl("path", { d: "M84,108 L96,76 L108,84 L94,116 Z", fill: "#ffffff", stroke: "#78909c", "stroke-width": "1.2" }));
+    svg.appendChild(createSvgEl("path", { d: "M36,124 L34,142 L39,142 L42,124 Z", fill: "#cfd8dc" }));
+    svg.appendChild(createSvgEl("path", { d: "M78,124 L80,142 L85,142 L83,124 Z", fill: "#cfd8dc" }));
   } else if (av.mount === "bike") {
-    svg.appendChild(createSvgEl("circle", { cx: "32", cy: "128", r: "13", fill: "#263238", stroke: "#00e5ff", "stroke-width": "2" }));
-    svg.appendChild(createSvgEl("circle", { cx: "88", cy: "128", r: "13", fill: "#263238", stroke: "#00e5ff", "stroke-width": "2" }));
-    svg.appendChild(createSvgEl("path", { d: "M32,128 L55,108 L85,108 L88,128 Z", fill: "#37474f", stroke: "#00e5ff", "stroke-width": "1.5" }));
+    svg.appendChild(createSvgEl("circle", { cx: "30", cy: "130", r: "12", fill: "#212121", stroke: "#00e5ff", "stroke-width": "2" }));
+    svg.appendChild(createSvgEl("circle", { cx: "90", cy: "130", r: "12", fill: "#212121", stroke: "#00e5ff", "stroke-width": "2" }));
+    svg.appendChild(createSvgEl("path", { d: "M30,130 L52,110 L86,110 L90,130 Z", fill: "#37474f", stroke: "#00e5ff", "stroke-width": "1.4" }));
   }
 
-  // 3. 上段頭飾（惡魔蝙蝠雙翼）
+  // 3. 上段頭飾（立體蝙蝠惡魔雙翼）
   if (av.headTop === "demon") {
-    svg.appendChild(createSvgEl("polygon", { points: "52,32 24,18 32,32 26,38 46,38", fill: "#37474f", stroke: "#1a1a1a", "stroke-width": "1" }));
-    svg.appendChild(createSvgEl("polygon", { points: "68,32 96,18 88,32 94,38 74,38", fill: "#37474f", stroke: "#1a1a1a", "stroke-width": "1" }));
+    svg.appendChild(createSvgEl("path", { d: "M52,32 Q34,16 20,22 Q28,30 24,38 Q36,34 48,40 Z", fill: "url(#" + uid + "wing)", stroke: "#102027", "stroke-width": "1" }));
+    svg.appendChild(createSvgEl("path", { d: "M68,32 Q86,16 100,22 Q92,30 96,38 Q84,34 72,40 Z", fill: "url(#" + uid + "wing)", stroke: "#102027", "stroke-width": "1" }));
   }
 
-  // 4. 後髮層
+  // 4. 後髮層（帶陰影層次）
   if (h.style === "twintail") {
-    svg.appendChild(createSvgEl("ellipse", { cx: "40", cy: "48", rx: "6", ry: "18", fill: h.color }));
-    svg.appendChild(createSvgEl("ellipse", { cx: "80", cy: "48", rx: "6", ry: "18", fill: h.color }));
+    svg.appendChild(createSvgEl("path", { d: "M44,34 Q32,46 36,68 Q44,62 46,44 Z", fill: "url(#" + uid + "hair)", stroke: h.c2, "stroke-width": "0.8" }));
+    svg.appendChild(createSvgEl("path", { d: "M76,34 Q88,46 84,68 Q76,62 74,44 Z", fill: "url(#" + uid + "hair)", stroke: h.c2, "stroke-width": "0.8" }));
   } else if (h.style === "long") {
-    svg.appendChild(createSvgEl("rect", { x: "42", y: "30", width: "36", height: "42", rx: "10", fill: h.color }));
+    svg.appendChild(createSvgEl("path", { d: "M42,30 L38,76 Q60,82 82,76 L78,30 Z", fill: "url(#" + uid + "hair)", stroke: h.c2, "stroke-width": "0.8" }));
   }
 
-  // 5. 下衣與鞋子層（全身直立腿部）
-  svg.appendChild(createSvgEl("rect", { x: "49", y: "88", width: "9", height: "32", rx: "3", fill: btm.color }));
-  svg.appendChild(createSvgEl("rect", { x: "62", y: "88", width: "9", height: "32", rx: "3", fill: btm.color }));
-  svg.appendChild(createSvgEl("path", { d: "M46,116 L59,116 L59,134 L43,134 Q43,126 46,116 Z", fill: btm.boot, stroke: "#212121", "stroke-width": "1" }));
-  svg.appendChild(createSvgEl("path", { d: "M61,116 L74,116 L77,134 L61,134 Z", fill: btm.boot, stroke: "#212121", "stroke-width": "1" }));
+  // 5. 立體雙腿褲裝與厚底長靴（含膝蓋折線與靴筒光澤）
+  svg.appendChild(createSvgEl("path", { d: "M48,88 L58,88 L57,118 L47,118 Z", fill: "url(#" + uid + "btm)", stroke: "#1a1a1a", "stroke-width": "0.8" }));
+  svg.appendChild(createSvgEl("path", { d: "M62,88 L72,88 L73,118 L63,118 Z", fill: "url(#" + uid + "btm)", stroke: "#1a1a1a", "stroke-width": "0.8" }));
+  svg.appendChild(createSvgEl("path", { d: "M46,114 L58,114 L58,139 L41,139 Q41,132 46,128 Z", fill: "url(#" + uid + "boot)", stroke: "#1a1a1a", "stroke-width": "0.9" }));
+  svg.appendChild(createSvgEl("path", { d: "M62,114 L74,114 L79,139 L62,139 Z", fill: "url(#" + uid + "boot)", stroke: "#1a1a1a", "stroke-width": "0.9" }));
+  svg.appendChild(createSvgEl("line", { x1: "46", y1: "120", x2: "58", y2: "120", stroke: t.trim, "stroke-width": "1.5" }));
+  svg.appendChild(createSvgEl("line", { x1: "62", y1: "120", x2: "74", y2: "120", stroke: t.trim, "stroke-width": "1.5" }));
 
-  // 6. 上衣與雙手層
-  svg.appendChild(createSvgEl("path", { d: "M46,56 L74,56 L77,90 L43,90 Z", fill: t.main, stroke: t.trim, "stroke-width": "1.2" }));
-  svg.appendChild(createSvgEl("polygon", { points: "55,56 60,82 65,56", fill: t.inner }));
-  svg.appendChild(createSvgEl("rect", { x: "39", y: "58", width: "7", height: "26", rx: "3", fill: t.main }));
-  svg.appendChild(createSvgEl("rect", { x: "74", y: "58", width: "7", height: "26", rx: "3", fill: t.main }));
-  svg.appendChild(createSvgEl("circle", { cx: "42", cy: "85", r: "3.5", fill: "#ffe0b2" }));
-  svg.appendChild(createSvgEl("circle", { cx: "78", cy: "85", r: "3.5", fill: "#ffe0b2" }));
+  // 6. 2.5D 立體修身上衣與夾克翻領（含腰帶扣與袖口陰影）
+  svg.appendChild(createSvgEl("path", { d: "M46,56 L74,56 L77,90 L43,90 Z", fill: "url(#" + uid + "top)", stroke: "#212121", "stroke-width": "0.9" }));
+  svg.appendChild(createSvgEl("polygon", { points: "54,56 60,84 66,56", fill: t.inner }));
+  svg.appendChild(createSvgEl("polygon", { points: "51,56 56,68 53,72 48,58", fill: t.trim }));
+  svg.appendChild(createSvgEl("polygon", { points: "69,56 64,68 67,72 72,58", fill: t.trim }));
+  svg.appendChild(createSvgEl("rect", { x: "44", y: "85", width: "32", height: "4", fill: "#212121" }));
+  svg.appendChild(createSvgEl("rect", { x: "57", y: "84.5", width: "6", height: "5", rx: "1", fill: "#ffd54f" }));
+  svg.appendChild(createSvgEl("path", { d: "M46,57 L38,83 L44,85 L49,64 Z", fill: "url(#" + uid + "top)", stroke: "#212121", "stroke-width": "0.8" }));
+  svg.appendChild(createSvgEl("path", { d: "M74,57 L82,83 L76,85 L71,64 Z", fill: "url(#" + uid + "top)", stroke: "#212121", "stroke-width": "0.8" }));
+  svg.appendChild(createSvgEl("circle", { cx: "41", cy: "85", r: "3.2", fill: "url(#" + uid + "skin)" }));
+  svg.appendChild(createSvgEl("circle", { cx: "79", cy: "85", r: "3.2", fill: "url(#" + uid + "skin)" }));
 
-  // 7. 武器層（左手持握）
+  // 7. 立體金屬光澤武器層
   if (av.weapon === "sword") {
-    svg.appendChild(createSvgEl("polygon", { points: "40,84 26,56 31,54 44,82", fill: "#eceff1", stroke: "#607d8b", "stroke-width": "1" }));
-    svg.appendChild(createSvgEl("rect", { x: "35", y: "80", width: "12", height: "3", fill: "#ffd54f" }));
+    svg.appendChild(createSvgEl("polygon", { points: "39,83 22,52 26,50 42,81", fill: "#ffffff", stroke: "#455a64", "stroke-width": "1" }));
+    svg.appendChild(createSvgEl("line", { x1: "25", y1: "53", x2: "40", y2: "81", stroke: "#90a4ae", "stroke-width": "1" }));
+    svg.appendChild(createSvgEl("rect", { x: "34", y: "79", width: "12", height: "3", rx: "1", fill: "#ffd54f", stroke: "#e65100", "stroke-width": "0.7" }));
   } else if (av.weapon === "firesword") {
-    svg.appendChild(createSvgEl("polygon", { points: "41,85 18,42 27,38 46,82", fill: "#d32f2f", stroke: "#ff8f00", "stroke-width": "1.5" }));
-    svg.appendChild(createSvgEl("circle", { cx: "39", cy: "82", r: "4", fill: "#ff6f00" }));
+    svg.appendChild(createSvgEl("polygon", { points: "40,84 14,38 24,34 45,81", fill: "#d32f2f", stroke: "#ffab00", "stroke-width": "1.5" }));
+    svg.appendChild(createSvgEl("line", { x1: "20", y1: "40", x2: "41", y2: "80", stroke: "#ffeb3b", "stroke-width": "1.5" }));
   } else if (av.weapon === "staff") {
-    svg.appendChild(createSvgEl("line", { x1: "41", y1: "120", x2: "36", y2: "36", stroke: "#6a1b9a", "stroke-width": "2.5" }));
-    svg.appendChild(createSvgEl("circle", { cx: "36", cy: "34", r: "6", fill: "#e040fb", stroke: "#ffd54f", "stroke-width": "1.5" }));
+    svg.appendChild(createSvgEl("line", { x1: "40", y1: "124", x2: "34", y2: "34", stroke: "#4a148c", "stroke-width": "2.6" }));
+    svg.appendChild(createSvgEl("circle", { cx: "34", cy: "32", r: "6.5", fill: "#e040fb", stroke: "#ffd54f", "stroke-width": "1.5" }));
   } else if (av.weapon === "scythe") {
-    svg.appendChild(createSvgEl("line", { x1: "41", y1: "122", x2: "38", y2: "34", stroke: "#212121", "stroke-width": "2.5" }));
-    svg.appendChild(createSvgEl("path", { d: "M38,34 Q14,32 16,52 Q24,40 38,42 Z", fill: "#aa00ff", stroke: "#ea80fc", "stroke-width": "1" }));
+    svg.appendChild(createSvgEl("line", { x1: "40", y1: "126", x2: "36", y2: "32", stroke: "#212121", "stroke-width": "2.6" }));
+    svg.appendChild(createSvgEl("path", { d: "M36,32 Q10,30 14,52 Q24,38 36,41 Z", fill: "#7b1fa2", stroke: "#ea80fc", "stroke-width": "1.2" }));
   } else if (av.weapon === "nasodhand") {
-    svg.appendChild(createSvgEl("circle", { cx: "78", cy: "84", r: "7", fill: "#263238", stroke: "#ff3d00", "stroke-width": "2" }));
+    svg.appendChild(createSvgEl("circle", { cx: "79", cy: "84", r: "7.5", fill: "#263238", stroke: "#ff3d00", "stroke-width": "2" }));
   }
 
-  // 8. 頭部、五官與前髮
-  svg.appendChild(createSvgEl("circle", { cx: "60", cy: "38", r: "15", fill: "#ffe0b2" }));
-  svg.appendChild(createSvgEl("circle", { cx: "54", cy: "39", r: "2.1", fill: h.eye }));
-  svg.appendChild(createSvgEl("circle", { cx: "66", cy: "39", r: "2.1", fill: h.eye }));
-  svg.appendChild(createSvgEl("circle", { cx: "53.4", cy: "38.3", r: "0.7", fill: "#ffffff" }));
-  svg.appendChild(createSvgEl("circle", { cx: "65.4", cy: "38.3", r: "0.7", fill: "#ffffff" }));
-  svg.appendChild(createSvgEl("path", { d: "M57,45 Q60,47 63,45", fill: "none", stroke: "#8d6e63", "stroke-width": "1.2" }));
-  svg.appendChild(createSvgEl("path", { d: "M44,36 Q46,20 60,20 Q74,20 76,36 Q69,28 64,34 Q60,26 56,34 Q51,28 44,36 Z", fill: h.color }));
-  if (h.style === "raven") svg.appendChild(createSvgEl("polygon", { points: "57,21 62,21 59,32", fill: "#eceff1" }));
+  // 8. 精緻日系動漫臉型（微尖下巴輪廓、立體眼睛虹膜高光、雙層陰影瀏海）
+  svg.appendChild(createSvgEl("rect", { x: "57", y: "51", width: "6", height: "6", fill: "#d7a178" }));
+  svg.appendChild(createSvgEl("path", { d: "M46,35 Q46,21 60,21 Q74,21 74,35 Q74,49 60,53 Q46,49 46,35 Z", fill: "url(#" + uid + "skin)", stroke: "#c68b59", "stroke-width": "0.8" }));
+  svg.appendChild(createSvgEl("ellipse", { cx: "53.5", cy: "39.5", rx: "2.4", ry: "3", fill: h.eye }));
+  svg.appendChild(createSvgEl("ellipse", { cx: "66.5", cy: "39.5", rx: "2.4", ry: "3", fill: h.eye }));
+  svg.appendChild(createSvgEl("circle", { cx: "52.8", cy: "38.3", r: "1.1", fill: "#ffffff" }));
+  svg.appendChild(createSvgEl("circle", { cx: "65.8", cy: "38.3", r: "1.1", fill: "#ffffff" }));
+  svg.appendChild(createSvgEl("path", { d: "M50,35.5 Q53.5,34 56.5,35.5", fill: "none", stroke: "#4e342e", "stroke-width": "1" }));
+  svg.appendChild(createSvgEl("path", { d: "M63.5,35.5 Q66.5,34 70,35.5", fill: "none", stroke: "#4e342e", "stroke-width": "1" }));
+  svg.appendChild(createSvgEl("path", { d: "M57.5,46.5 Q60,48.5 62.5,46.5", fill: "none", stroke: "#8d6e63", "stroke-width": "1.1", "stroke-linecap": "round" }));
 
-  // 9. 上段頭飾（角/光環/狐耳/皇冠）＆ 中下段臉飾
+  // 立體前髮＋天使光環高光
+  svg.appendChild(createSvgEl("path", { d: "M44,37 Q45,19 60,19 Q75,19 76,37 Q70,27 65,36 Q60,25 55,36 Q50,27 44,37 Z", fill: "url(#" + uid + "hair)", stroke: h.c2, "stroke-width": "0.8" }));
+  svg.appendChild(createSvgEl("path", { d: "M50,25 Q60,22 70,25", fill: "none", stroke: "#ffffff", "stroke-width": "1.5", opacity: "0.45", "stroke-linecap": "round" }));
+  if (h.style === "raven") svg.appendChild(createSvgEl("polygon", { points: "57,20 62,20 59.5,33", fill: "#eceff1" }));
+
+  // 9. 立體頭飾與臉飾
   if (av.headTop === "demon") {
-    svg.appendChild(createSvgEl("polygon", { points: "49,25 43,14 53,22", fill: "#263238" }));
-    svg.appendChild(createSvgEl("polygon", { points: "71,25 77,14 67,22", fill: "#263238" }));
+    svg.appendChild(createSvgEl("path", { d: "M50,24 Q43,18 44,12 Q49,17 53,21 Z", fill: "#263238" }));
+    svg.appendChild(createSvgEl("path", { d: "M70,24 Q77,18 76,12 Q71,17 67,21 Z", fill: "#263238" }));
   } else if (av.headTop === "halo") {
-    svg.appendChild(createSvgEl("ellipse", { cx: "60", cy: "14", rx: "12", ry: "3", fill: "none", stroke: "#ffd54f", "stroke-width": "2" }));
-  } else if (av.headTop === "foxear") {
-    svg.appendChild(createSvgEl("polygon", { points: "47,26 44,12 55,21", fill: "#ffb74d", stroke: "#e65100", "stroke-width": "1" }));
-    svg.appendChild(createSvgEl("polygon", { points: "73,26 76,12 65,21", fill: "#ffb74d", stroke: "#e65100", "stroke-width": "1" }));
-  } else if (av.headTop === "crown") {
-    svg.appendChild(createSvgEl("polygon", { points: "51,21 53,13 57,18 60,11 63,18 67,13 69,21", fill: "#ffd54f", stroke: "#f57f17", "stroke-width": "1" }));
-  }
-
-  if (av.face === "glasses") {
-    svg.appendChild(createSvgEl("rect", { x: "49", y: "36", width: "9", height: "6", fill: "none", stroke: "#212121", "stroke-width": "1.2" }));
-    svg.appendChild(createSvgEl("rect", { x: "62", y: "36", width: "9", height: "6", fill: "none", stroke: "#212121", "stroke-width": "1.2" }));
-    svg.appendChild(createSvgEl("line", { x1: "58", y1: "39", x2: "62", y2: "39", stroke: "#212121", "stroke-width": "1.2" }));
-  } else if (av.face === "mask") {
-    svg.appendChild(createSvgEl("rect", { x: "52", y: "42", width: "16", height: "9", rx: "3", fill: "#ffffff", stroke: "#90a4ae", "stroke-width": "1" }));
-    svg.appendChild(createSvgEl("circle", { cx: "60", cy: "46.5", r: "1.5", fill: "#f48fb1" }));
-  } else if (av.face === "blush") {
-    svg.appendChild(createSvgEl("ellipse", { cx: "50", cy: "42", rx: "2.5", ry: "1.2", fill: "#ff5252", opacity: "0.7" }));
-    svg.appendChild(createSvgEl("ellipse", { cx: "70", cy: "42", rx: "2.5", ry: "1.2", fill: "#ff5252", opacity: "0.7" }));
-  }
-
-  // 10. 寵物層（右下角）
-  if (av.pet === "slime") {
-    svg.appendChild(createSvgEl("path", { d: "M84,134 Q84,116 98,116 Q112,116 112,134 Z", fill: "#f48fb1", stroke: "#c2185b", "stroke-width": "1.2" }));
-    svg.appendChild(createSvgEl("circle", { cx: "93", cy: "126", r: "1.5", fill: "#212121" }));
-    svg.appendChild(createSvgEl("circle", { cx: "103", cy: "126", r: "1.5", fill: "#212121" }));
-  } else if (av.pet === "fox") {
-    svg.appendChild(createSvgEl("circle", { cx: "98", cy: "126", r: "9", fill: "#fff3e0", stroke: "#ef6c00", "stroke-width": "1.2" }));
-    svg.appendChild(createSvgEl("polygon", { points: "91,120 89,111 96,117", fill: "#ff9800" }));
-    svg.appendChild(createSvgEl("polygon", { points: "105,120 107,111 100,117", fill: "#ff9800" }));
-    svg.appendChild(createSvgEl("circle", { cx: "95", cy: "126", r: "1.3", fill: "#212121" }));
-    svg.appendChild(createSvgEl("circle", { cx: "101", cy: "126", r: "1.3", fill: "#212121" }));
-  } else if (av.pet === "dragon") {
-    svg.appendChild(createSvgEl("circle", { cx: "98", cy: "125", r: "9", fill: "#d32f2f", stroke: "#ff8f00", "stroke-width": "1.2" }));
-    svg.appendChild(createSvgEl("circle", { cx: "95", cy: "124", r: "1.5", fill: "#ffeb3b" }));
-    svg.appendChild(createSvgEl("circle", { cx: "101", cy: "124", r: "1.5", fill: "#ffeb3b" }));
-  }
-
-  // 11. 心情符號對話氣泡（右上角）
-  if (av.mood !== "none" && m.icon) {
-svg.appendChild(createSvgEl("rect", { x: "80", y: "34", width: "26", height: "20", rx: "4", fill: "#ffffff", stroke: "#616161", "stroke-width": "1.2" }));
-svg.appendChild(createSvgEl("polygon", { points: "80,44 74,47 80,49", fill: "#ffffff", stroke: "#616161", "stroke-width": "1" }));
+    svg.appendChild(createSvgEl("ellipse", { cx: "60", cy: "13", rx: "12", ry: "3", fill: "none", stroke: "#ffd54f", "stroke-width": "2.2" }));
+} else if (av.headTop === "foxear") {
+svg.appendChild(createSvgEl("polygon", { points: "47,25 44,11 55,20", fill: "#ffb74d", stroke: "#e65100", "stroke-width": "1" }));
+svg.appendChild(createSvgEl("polygon", { points: "73,25 76,11 65,20", fill: "#ffb74d", stroke: "#e65100", "stroke-width": "1" }));
+} else if (av.headTop === "crown") {
+svg.appendChild(createSvgEl("polygon", { points: "51,20 53,12 57,17 60,10 63,17 67,12 69,20", fill: "#ffd54f", stroke: "#f57f17", "stroke-width": "1" }));
+}
+if (av.face === "glasses") {
+svg.appendChild(createSvgEl("rect", { x: "49", y: "36.5", width: "9", height: "5.5", rx: "1", fill: "rgba(255,255,255,0.25)", stroke: "#212121", "stroke-width": "1.1" }));
+svg.appendChild(createSvgEl("rect", { x: "62", y: "36.5", width: "9", height: "5.5", rx: "1", fill: "rgba(255,255,255,0.25)", stroke: "#212121", "stroke-width": "1.1" }));
+svg.appendChild(createSvgEl("line", { x1: "58", y1: "39", x2: "62", y2: "39", stroke: "#212121", "stroke-width": "1.1" }));
+} else if (av.face === "mask") {
+svg.appendChild(createSvgEl("path", { d: "M52,43 L68,43 L66,51 Q60,53 54,51 Z", fill: "#ffffff", stroke: "#90a4ae", "stroke-width": "0.9" }));
+svg.appendChild(createSvgEl("circle", { cx: "60", cy: "47", r: "1.4", fill: "#f48fb1" }));
+} else if (av.face === "blush") {
+svg.appendChild(createSvgEl("ellipse", { cx: "50", cy: "43", rx: "2.5", ry: "1.2", fill: "#ff5252", opacity: "0.65" }));
+svg.appendChild(createSvgEl("ellipse", { cx: "70", cy: "43", rx: "2.5", ry: "1.2", fill: "#ff5252", opacity: "0.65" }));
+}
+// 10. 立體果凍光澤寵物層
+if (av.pet === "slime") {
+svg.appendChild(createSvgEl("ellipse", { cx: "98", cy: "139", rx: "13", ry: "3", fill: "#000000", opacity: "0.25" }));
+svg.appendChild(createSvgEl("path", { d: "M84,138 Q84,117 98,116 Q112,117 112,138 Z", fill: "url(#" + uid + "slime)", stroke: "#880e4f", "stroke-width": "1" }));
+svg.appendChild(createSvgEl("ellipse", { cx: "93", cy: "121", rx: "3.5", ry: "1.8", fill: "#ffffff", opacity: "0.7" }));
+svg.appendChild(createSvgEl("circle", { cx: "93", cy: "129", r: "1.5", fill: "#212121" }));
+svg.appendChild(createSvgEl("circle", { cx: "103", cy: "129", r: "1.5", fill: "#212121" }));
+} else if (av.pet === "fox") {
+svg.appendChild(createSvgEl("circle", { cx: "98", cy: "130", r: "9", fill: "#fff3e0", stroke: "#ef6c00", "stroke-width": "1.2" }));
+svg.appendChild(createSvgEl("polygon", { points: "91,124 89,114 96,121", fill: "#ff9800" }));
+svg.appendChild(createSvgEl("polygon", { points: "105,124 107,114 100,121", fill: "#ff9800" }));
+svg.appendChild(createSvgEl("circle", { cx: "95", cy: "130", r: "1.3", fill: "#212121" }));
+svg.appendChild(createSvgEl("circle", { cx: "101", cy: "130", r: "1.3", fill: "#212121" }));
+} else if (av.pet === "dragon") {
+svg.appendChild(createSvgEl("circle", { cx: "98", cy: "129", r: "9", fill: "#d32f2f", stroke: "#ff8f00", "stroke-width": "1.2" }));
+svg.appendChild(createSvgEl("circle", { cx: "95", cy: "128", r: "1.5", fill: "#ffeb3b" }));
+svg.appendChild(createSvgEl("circle", { cx: "101", cy: "128", r: "1.5", fill: "#ffeb3b" }));
+}
+// 11. 巴哈風立體陰影心情氣泡
+if (av.mood !== "none" && m.icon) {
+svg.appendChild(createSvgEl("rect", { x: "80", y: "34", width: "26", height: "20", rx: "3", fill: "#ffffff", stroke: "#424242", "stroke-width": "1.2" }));
+svg.appendChild(createSvgEl("polygon", { points: "80,44 74,47 80,49", fill: "#ffffff", stroke: "#424242", "stroke-width": "1" }));
 const txt = createSvgEl("text", { x: "93", y: "48", "text-anchor": "middle", "font-size": "12" });
 txt.textContent = m.icon;
 svg.appendChild(txt);
 }
-// 12. EF 佈景效果層（閃亮粒子）
+// 12. EF 佈景閃耀粒子
 if (av.ef !== "none") {
 const efColor = av.ef === "flame" ? "#ff6f00" : (av.ef === "sakura" ? "#f48fb1" : "#ffd54f");
 const pts = new Array("22,55", "96,68", "28,96", "85,98", "46,112");
 pts.forEach(pt => {
 const xy = pt.split(",");
-svg.appendChild(createSvgEl("circle", { cx: xy.at(0), cy: xy.at(1), r: "2.3", fill: efColor }));
+svg.appendChild(createSvgEl("circle", { cx: xy.at(0), cy: xy.at(1), r: "2.2", fill: efColor }));
 });
 }
 return svg;
@@ -267,7 +302,7 @@ closeA.textContent = "[✖]";
 closeA.style.color = "#fff";
 closeA.onclick = () => mask.remove();
 const hTitle = document.createElement("span");
-hTitle.textContent = "👗 巴哈風勇者衣櫃（全身紙娃娃 11 部位自由搭）";
+hTitle.textContent = "👗 巴哈風勇者衣櫃（2.5D 立體全身造型 11 部位）";
 head.append(hTitle, closeA);
 const body = document.createElement("div");
 body.className = "modal-body";
@@ -277,7 +312,7 @@ const previewWrap = document.createElement("div");
 previewWrap.style.cssText = "text-align:center;background:#fff5f8;padding:8px;border:1px dashed #e57373;border-radius:6px;position:sticky;top:0";
 function refreshPreview() {
 previewWrap.innerHTML = "";
-previewWrap.appendChild(renderAvatarSVG(tempAv, curUser.job, 128));
+previewWrap.appendChild(renderAvatarSVG(tempAv, curUser.job, 130));
 const cap = document.createElement("div");
 cap.textContent = curUser.user;
 cap.style.cssText = "font-weight:bold;color:#b71c1c;margin-top:5px;font-size:12px";
@@ -311,7 +346,7 @@ makeSelect("4. 上段頭飾：", AV_HEAD_TOP, "headTop"),
 makeSelect("5. 中／下段臉飾：", AV_FACE, "face"),
 makeSelect("6. 武器裝備：", AV_WEAPON, "weapon"),
 makeSelect("7. 上衣時裝：", AV_TOP, "top"),
-makeSelect("8. 下衣時裝：", AV_BOTTOM, "bottom"),
+makeSelect("8. 下衣與長靴：", AV_BOTTOM, "bottom"),
 makeSelect("9. 隨身寵物：", AV_PET, "pet"),
 makeSelect("10. 心情符號氣泡：", AV_MOOD, "mood"),
 makeSelect("11. 騎乘工具：", AV_MOUNT, "mount")
