@@ -83,7 +83,7 @@ function startForum() {
       adm.style.cssText = 'background:#c62828;color:#fff;border-color:#8e0000;font-weight:bold';
       wrap.appendChild(adm);
     } else if (titleTag) {
-      wrap.appendChild(el('span', 'title-tag', titleTag));function updateAuthUI()
+      wrap.appendChild(el('span', 'title-tag', titleTag));
     }
     return wrap;
   }
