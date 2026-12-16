@@ -15,6 +15,7 @@ const CHAR_ARTWORKS = {
   ara_yr:     { name: "👻 艾拉 - 冥王 (Yama Raja)", file: "char_ara_yr.png", bg: "#f3e5f5", border: "#4a148c" },
   elesis_gm:  { name: "🚩 愛利西斯 - 帝國劍士 (Grand Master)", file: "char_elesis_gm.png", bg: "#ffebee", border: "#b71c1c" },
   elesis_bh:  { name: "🔥 愛利西斯 - 熾焰之心 (Blazing Heart)", file: "char_elesis_bh.png", bg: "#fff3e0", border: "#d84315" },
+  elesis_ca:  { name: "🩸 愛利西斯 - 緋紅復仇者 (Crimson Avenger)", file: "char_elesis_ca.png", bg: "#fce4ec", border: "#880e4f" },
   add_lp:     { name: "⚡ Add - 狂噬者 (Lunatic Psyker)", file: "char_add_lp.png", bg: "#ede7f6", border: "#512da8" },
   add_mm:     { name: "🤖 Add - 瘋狂靈能者 (Mastermind)", file: "char_add_mm.png", bg: "#e0f2f1", border: "#00695c" },
   luciel_ch:  { name: "👑 露／希爾 - 千騎統帥 (Chiliarch)", file: "char_luciel_ch.png", bg: "#e1f5fe", border: "#0277bd" },
