@@ -9,10 +9,10 @@ const p3 = {id:3,pin:false,cat:"問題求助",askState:"ask",bestCmt:"",user:"�
 const p4 = {id:4,pin:false,cat:"組隊交易",askState:"none",bestCmt:"",user:"艾拉小狐狸",pwd:"",gp:19,date:"2026/12/15 19:40",title:"【組隊】每晚 8 點隱藏副本＋赫尼爾時空固定團！缺 1 控場或輸出",body:"目前有帝天、千騎統帥、狂噬者，徵求 1 位夥伴每晚 20:00 一起刷隱藏副本每日任務，意者在下方留言 ID！",views:612,cmts:new Array()};
 
 const initData = new Array(p1, p2, p3, p4);
-let posts = JSON.parse(localStorage.getItem('qb_baha_v7')) || initData;
+let posts = JSON.parse(localStorage.getItem('qb_baha_v8')) || initData;
 let curCat = 'all', curSt = 'all';
 
-function save() { localStorage.setItem('qb_baha_v7', JSON.stringify(posts)); }
+function save() { localStorage.setItem('qb_baha_v8', JSON.stringify(posts)); }
 function nowStr() {
   const d = new Date();
   return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
@@ -217,7 +217,6 @@ function openPost(id) {
   const rBtn = el('button', 'btn', '送出回覆 ★');
   rBtn.onclick = () => {
     const t = rText.value.trim();
-請謹慎使用程式碼。
 if (!t) return alert('請輸入內容！');
 p.cmts.push({ user: rUser.value.trim() || '路過玩家', time: nowStr(), text: t, rep: '' });
 save();
