@@ -1,3 +1,5 @@
+var db = null;
+
 function bootApp() {
   const dom = "qb123-a233c" + "." + "firebaseapp" + ".com";
   const firebaseConfig = {
@@ -9,7 +11,7 @@ function bootApp() {
     appId: "1:643390050240:web:aa421658ccd46a1a8a8878"
   };
   firebase.initializeApp(firebaseConfig);
-  window.db = firebase.firestore();
+  db = firebase.firestore();
   startForum();
 }
 
@@ -24,370 +26,347 @@ s1.onload = () => {
 document.head.appendChild(s1);
 
 function startForum() {
+  const p1 = {id:"1",pin:true,cat:"攻略心得",askState:"none",bestCmt:"",user:"契約使者QB",job:"👑 露／希爾",titleTag:"QB之光站長",gp:88,date:"2026/12/16 07:30",title:"【置頂】QB之光 2016 懷舊80級版本｜衝等路線與火龍武懶人包！",body:"歡迎回到 2016 經典 Lv.80 版本！\n\n1. 衝等路線：Lv.1-35 魔奇至厄泰拉解轉職 → Lv.36-60 沛塔至哈梅爾 → Lv.61-80 桑德斯與拉諾斯組隊刷本。\n2. 畢業神裝：平民首選隱藏副本套裝（巨龍/赫尼爾）；頂尖推薦「佩爾奇薩斯（貪欲之姿）」火龍武器與冰裝，紅金龍翼超帥！",views:2890,cmts:new Array()};
+  p1.cmts.push({user:"末日武者BM",job:"🔥 雷文",titleTag:"+12火龍武",time:"2026/12/16 07:45",text:"昨晚剛把雷文練到80等，火龍武外觀真的太帥了！",rep:"恭喜滿等！晚上8點一起打佩爾奇薩斯！"});
 
-const p1 = {id:"1",pin:true,cat:"攻略心得",askState:"none",bestCmt:"",user:"契約使者QB",job:"👑 露／希爾",titleTag:"QB之光站長",gp:88,date:"2026/12/16 07:30",title:"【置頂】QB之光 2016 懷舊80級版本｜衝等路線與火龍武懶人包！",body:"歡迎回到 2016 經典 Lv.80 版本！\n\n1. 衝等路線：Lv.1-35 魔奇至厄泰拉解轉職 → Lv.36-60 沛塔至哈梅爾 → Lv.61-80 桑德斯與拉諾斯組隊刷本。\n2. 畢業神裝：平民首選隱藏副本套裝（巨龍/赫尼爾）；頂尖推薦「佩爾奇薩斯（貪欲之姿）」火龍武器與冰裝，紅金龍翼超帥！",views:2890,cmts:new Array()};
-p1.cmts.push({user:"末日武者BM",job:"🔥 雷文",titleTag:"+12火龍武",time:"2026/12/16 07:45",text:"昨晚剛把雷文練到80等，火龍武外觀真的太帥了！",rep:"恭喜滿等！晚上8點一起打佩爾奇薩斯！"});
+  const p2 = {id:"2",pin:false,cat:"問題求助",askState:"solved",bestCmt:"紅蓮業火：推薦先做隱藏副本套裝（巨龍或赫尼爾）強化到+8過渡，存夠材料再直接換佩爾奇薩斯火龍武，CP值最高！",user:"新手小劍士",job:"⚔️ 艾索德",titleTag:"80等萌新",gp:25,date:"2026/12/15 22:15",title:"請問剛滿 80 等雷文，隱藏副本套裝跟火龍武要先做哪一套？",body:"剛練滿 80 等資源還不多，想請問各位老手大大，應該先做隱藏套裝還是直接拚佩爾奇薩斯火龍武？",views:640,cmts:new Array()};
+  p2.cmts.push({user:"紅蓮業火",job:"🔥 雷文",titleTag:"攻略達人",time:"2026/12/15 22:30",text:"推薦先做隱藏副本套裝（巨龍或赫尼爾）強化到+8過渡，存夠材料再直接換佩爾奇薩斯火龍武，CP值最高！",rep:""});
 
-const p2 = {id:"2",pin:false,cat:"問題求助",askState:"solved",bestCmt:"紅蓮業火：推薦先做隱藏副本套裝（巨龍或赫尼爾）強化到+8過渡，存夠材料再直接換佩爾奇薩斯火龍武，CP值最高！",user:"新手小劍士",job:"⚔️ 艾索德",titleTag:"80等萌新",gp:25,date:"2026/12/15 22:15",title:"請問剛滿 80 等雷文，隱藏副本套裝跟火龍武要先做哪一套？",body:"剛練滿 80 等資源還不多，想請問各位老手大大，應該先做隱藏套裝還是直接拚佩爾奇薩斯火龍武？",views:640,cmts:new Array()};
-p2.cmts.push({user:"紅蓮業火",job:"🔥 雷文",titleTag:"攻略達人",time:"2026/12/15 22:30",text:"推薦先做隱藏副本套裝（巨龍或赫尼爾）強化到+8過渡，存夠材料再直接換佩爾奇薩斯火龍武，CP值最高！",rep:""});
+  const p3 = {id:"3",pin:false,cat:"問題求助",askState:"ask",bestCmt:"",user:"愛莎萌新",job:"🔮 愛莎",titleTag:"元素導師",gp:12,date:"2026/12/16 08:10",title:"元素導師 80 等刷圖技能欄位要怎麼配置比較順？",body:"剛轉職成元素導師，想問大家刷拉諾斯跟隱藏副本時，超越欄位跟一般技能都帶哪幾招清怪最快？",views:185,cmts:new Array()};
 
-const p3 = {id:"3",pin:false,cat:"問題求助",askState:"ask",bestCmt:"",user:"愛莎萌新",job:"🔮 愛莎",titleTag:"元素導師",gp:12,date:"2026/12/16 08:10",title:"元素導師 80 等刷圖技能欄位要怎麼配置比較順？",body:"剛轉職成元素導師，想問大家刷拉諾斯跟隱藏副本時，超越欄位跟一般技能都帶哪幾招清怪最快？",views:185,cmts:new Array()};
+  const p4 = {id:"4",pin:false,cat:"組隊交易",askState:"none",bestCmt:"",user:"艾拉小狐狸",job:"🦊 艾拉",titleTag:"星光契約公會",gp:19,date:"2026/12/15 19:40",title:"【組隊】每晚 8 點隱藏副本＋赫尼爾時空固定團！缺 1 控場或輸出",body:"目前有帝天、千騎統帥、狂噬者，徵求 1 位夥伴每晚 20:00 一起刷隱藏副本每日任務，意者在下方留言 ID！",views:612,cmts:new Array()};
 
-const p4 = {id:"4",pin:false,cat:"組隊交易",askState:"none",bestCmt:"",user:"艾拉小狐狸",job:"🦊 艾拉",titleTag:"星光契約公會",gp:19,date:"2026/12/15 19:40",title:"【組隊】每晚 8 點隱藏副本＋赫尼爾時空固定團！缺 1 控場或輸出",body:"目前有帝天、千騎統帥、狂噬者，徵求 1 位夥伴每晚 20:00 一起刷隱藏副本每日任務，意者在下方留言 ID！",views:612,cmts:new Array()};
+  const initData = new Array(p1, p2, p3, p4);
+  let posts = new Array();
+  let curUser = JSON.parse(localStorage.getItem('qb_cur_user_cloud')) || null;
+  let curCat = 'all', curSt = 'all', curOpenId = null;
 
-const initData = new Array(p1, p2, p3, p4);
-let posts = new Array();
-let curUser = JSON.parse(localStorage.getItem('qb_cur_user_cloud')) || null;
-let curCat = 'all', curSt = 'all', curOpenId = null;
+  db.collection("threads").orderBy("id", "desc").onSnapshot((snap) => {
+    if (snap.empty) {
+      initData.forEach(item => db.collection("threads").doc(String(item.id)).set(item));
+    } else {
+      const arr = new Array();
+      snap.forEach(doc => arr.push(doc.data()));
+      posts = arr;
+      if (curOpenId) {
+        openPost(curOpenId, true);
+      } else if (document.getElementById('list-view').style.display !== 'none') {
+        renderList();
+      }
+    }
+  });
 
-// 即時監聽雲端所有討論串（全玩家同步更新）
-db.collection("threads").orderBy("id", "desc").onSnapshot((snap) => {
-  if (snap.empty) {
-    initData.forEach(item => db.collection("threads").doc(String(item.id)).set(item));
-  } else {
-    const arr = new Array();
-    snap.forEach(doc => arr.push(doc.data()));
-    posts = arr;
-    if (curOpenId) {
-      openPost(curOpenId, true);
-    } else if (document.getElementById('list-view').style.display !== 'none') {
-      renderList();
+  function saveThread(p) { db.collection("threads").doc(String(p.id)).set(p); }
+  function saveAuth() { localStorage.setItem('qb_cur_user_cloud', JSON.stringify(curUser)); }
+  function nowStr() {
+    const d = new Date();
+    return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function getJobIcon(jobStr) { return jobStr ? jobStr.split(' ').at(0) : '⚔️'; }
+  function renderAuthorBadge(user, job, titleTag) {
+    const wrap = el('span');
+    wrap.appendChild(el('span', '', getJobIcon(job) + ' ' + user));
+    if (titleTag) wrap.appendChild(el('span', 'title-tag', titleTag));
+    return wrap;
+  }
+
+  function updateAuthUI() {
+    const topArea = document.getElementById('top-auth-area');
+    const sideBox = document.getElementById('side-profile-box');
+    topArea.innerHTML = '';
+    sideBox.innerHTML = '';
+    if (curUser) {
+      topArea.appendChild(el('span', 'user-badge', curUser.job + ' ｜ ' + curUser.user));
+      if (curUser.titleTag) topArea.appendChild(el('span', 'title-tag', curUser.titleTag));
+      const outBtn = el('button', 'btn-sub', '登出');
+      outBtn.style.marginLeft = '6px';
+      outBtn.onclick = () => { curUser = null; saveAuth(); updateAuthUI(); showList(); };
+      topArea.appendChild(outBtn);
+
+      sideBox.appendChild(el('p', '', '狀態：🟢 雲端連線中'));
+      sideBox.appendChild(el('p', '', '角色：' + curUser.user));
+      sideBox.appendChild(el('p', '', '職業：' + curUser.job));
+      if (curUser.titleTag) sideBox.appendChild(el('p', '', '稱號：【' + curUser.titleTag + '】'));
+      const editBtn = el('button', 'btn-sub', '✏️ 修改職業 / 稱號');
+      editBtn.style.cssText = 'width:100%;margin-top:6px';
+      editBtn.onclick = openLoginModal;
+      sideBox.appendChild(editBtn);
+    } else {
+      topArea.appendChild(el('span', '', '🟢 雲端已連線 ｜ 訪客（未登入）'));
+      const inBtn = el('button', 'btn-sub', '🔑 玩家登入 / 註冊');
+      inBtn.style.marginLeft = '6px';
+      inBtn.onclick = openLoginModal;
+      topArea.appendChild(inBtn);
+
+      sideBox.appendChild(el('p', '', '登入後發文與留言將永久保存並顯示專屬職業徽章！'));
+      const sBtn = el('button', 'btn', '🔑 立即登入 / 註冊');
+      sBtn.style.cssText = 'width:100%;margin-top:6px';
+      sBtn.onclick = openLoginModal;
+      sideBox.appendChild(sBtn);
     }
   }
-});
 
-function saveThread(p) {
-  db.collection("threads").doc(String(p.id)).set(p);
-}
-
-function saveAuth() {
-  localStorage.setItem('qb_cur_user_cloud', JSON.stringify(curUser));
-}
-
-function nowStr() {
-  const d = new Date();
-  return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-}
-
-function el(tag, cls, text) {
-  const node = document.createElement(tag);
-  if (cls) node.className = cls;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
-
-function getJobIcon(jobStr) {
-  return jobStr ? jobStr.split(' ').at(0) : '⚔️';
-}
-
-function renderAuthorBadge(user, job, titleTag) {
-  const wrap = el('span');
-  wrap.appendChild(el('span', '', getJobIcon(job) + ' ' + user));
-  if (titleTag) wrap.appendChild(el('span', 'title-tag', titleTag));
-  return wrap;
-}
-
-function updateAuthUI() {
-  const topArea = document.getElementById('top-auth-area');
-  const sideBox = document.getElementById('side-profile-box');
-  topArea.innerHTML = '';
-  sideBox.innerHTML = '';
-
-  if (curUser) {
-    topArea.appendChild(el('span', 'user-badge', curUser.job + ' ｜ ' + curUser.user));
-    if (curUser.titleTag) topArea.appendChild(el('span', 'title-tag', curUser.titleTag));
-    const outBtn = el('button', 'btn-sub', '登出');
-    outBtn.style.marginLeft = '6px';
-    outBtn.onclick = () => { curUser = null; saveAuth(); updateAuthUI(); showList(); };
-    topArea.appendChild(outBtn);
-
-    sideBox.appendChild(el('p', '', '狀態：🟢 雲端連線中'));
-    sideBox.appendChild(el('p', '', '角色：' + curUser.user));
-    sideBox.appendChild(el('p', '', '職業：' + curUser.job));
-    if (curUser.titleTag) sideBox.appendChild(el('p', '', '稱號：【' + curUser.titleTag + '】'));
-    const editBtn = el('button', 'btn-sub', '✏️ 修改職業 / 稱號');
-    editBtn.style.cssText = 'width:100%;margin-top:6px';
-    editBtn.onclick = openLoginModal;
-    sideBox.appendChild(editBtn);
-  } else {
-    topArea.appendChild(el('span', '', '🟢 雲端已連線 ｜ 訪客（未登入）'));
-    const inBtn = el('button', 'btn-sub', '🔑 玩家登入 / 註冊');
-    inBtn.style.marginLeft = '6px';
-    inBtn.onclick = openLoginModal;
-    topArea.appendChild(inBtn);
-
-    sideBox.appendChild(el('p', '', '登入後發文與留言將永久保存並顯示專屬職業徽章！'));
-    const sBtn = el('button', 'btn', '🔑 立即登入 / 註冊');
-    sBtn.style.cssText = 'width:100%;margin-top:6px';
-    sBtn.onclick = openLoginModal;
-    sideBox.appendChild(sBtn);
+  function openLoginModal() {
+    document.getElementById('auth-modal').classList.add('open');
+    if (curUser) {
+      document.getElementById('auth-user').value = curUser.user;
+      document.getElementById('auth-pwd').value = curUser.pwd;
+      document.getElementById('auth-job').value = curUser.job;
+      document.getElementById('auth-title').value = curUser.titleTag;
+    }
   }
-}
+  function closeLoginModal() { document.getElementById('auth-modal').classList.remove('open'); }
 
-function openLoginModal() {
-  document.getElementById('auth-modal').classList.add('open');
-  if (curUser) {
-    document.getElementById('auth-user').value = curUser.user;
-    document.getElementById('auth-pwd').value = curUser.pwd;
-    document.getElementById('auth-job').value = curUser.job;
-    document.getElementById('auth-title').value = curUser.titleTag;
-  }
-}
-function closeLoginModal() { document.getElementById('auth-modal').classList.remove('open'); }
-
-document.getElementById('btn-close-login').onclick = closeLoginModal;
-document.getElementById('btn-cancel-login').onclick = closeLoginModal;
-document.getElementById('btn-do-login').onclick = async () => {
-  const u = document.getElementById('auth-user').value.trim();
-  const p = document.getElementById('auth-pwd').value.trim();
-  const j = document.getElementById('auth-job').value;
-  const t = document.getElementById('auth-title').value.trim();
-  if (!u || !p) return alert('請輸入「角色暱稱」與「專屬登入密碼」喔！');
-
-  const docRef = db.collection("users").doc(u);
-  const docSnap = await docRef.get();
-  if (docSnap.exists) {
-    const data = docSnap.data();
-    if (data.pwd !== p) return alert('此角色 ID 已被其他玩家註冊，且密碼不符！');
-  }
-  const acc = { user: u, pwd: p, job: j, titleTag: t };
-  await docRef.set(acc);
-  curUser = acc;
-  saveAuth();
-  closeLoginModal();
-  updateAuthUI();
-  alert('歡迎回來，' + j + ' ' + u + '！（已同步至雲端帳號庫）');
-};
-function showList() {
-  curOpenId = null;
-  document.getElementById('list-view').style.display = 'block';
-  document.getElementById('create-view').style.display = 'none';
-  document.getElementById('detail-view').style.display = 'none';
-  document.getElementById('crumb').textContent = curCat === 'all' ? '玩家討論串看板' : curCat;
-  renderList();
-}
-
-function openCreate() {
-  if (!curUser) {
-    alert('請先登入你的冒險者角色身分，再發表討論串喔！');
-    openLoginModal();
-    return;
-  }
-  curOpenId = null;
-  document.getElementById('list-view').style.display = 'none';
-  document.getElementById('detail-view').style.display = 'none';
-  document.getElementById('create-view').style.display = 'block';
-  document.getElementById('crumb').textContent = '發表新討論串 / 提問';
-  document.getElementById('sim-box').style.display = 'none';
-  document.getElementById('create-author-display').textContent = curUser.job + ' ' + curUser.user + (curUser.titleTag ? ' 【' + curUser.titleTag + '】' : '');
-}
-
-function checkSimilar() {
-  const v = document.getElementById('f-title').value.trim().toLowerCase();
-  const box = document.getElementById('sim-box');
-  const list = document.getElementById('sim-list');
-  list.innerHTML = '';
-  if (v.length < 2) { box.style.display = 'none'; return; }
-  const m = posts.filter(p => p.title.toLowerCase().includes(v) || p.body.toLowerCase().includes(v)).slice(0, 4);
-  if (!m.length) { box.style.display = 'none'; return; }
-  box.style.display = 'block';
-  m.forEach(x => {
-    const row = el('div');
-    row.style.cssText = 'padding:3px 0;border-bottom:1px dotted #ffe082';
-    if (x.askState === 'solved') row.appendChild(el('span', 'badge-solved', '已解決'));
-    if (x.askState === 'ask') row.appendChild(el('span', 'badge-ask', '求解中'));
-    const link = el('a', '', x.title);
-    link.style.fontWeight = 'bold';
-    link.onclick = () => openPost(x.id);
-    row.appendChild(link);
-    row.appendChild(el('span', '', ' (' + x.cmts.length + '則回覆)'));
-    list.appendChild(row);
-  });
-}
-
-function renderList() {
-  const tb = document.getElementById('tbody');
-  tb.innerHTML = '';
-  const kw = document.getElementById('kw').value.trim().toLowerCase();
-  const list = posts.slice().sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0)).filter(p =>
-    (curCat === 'all' || p.cat === curCat) &&
-    (curSt === 'all' || p.askState === curSt) &&
-    (!kw || p.title.toLowerCase().includes(kw) || p.user.toLowerCase().includes(kw) || (p.titleTag && p.titleTag.toLowerCase().includes(kw)))
-  );
-  if (!list.length) {
-    const tr = el('tr');
-    const td = el('td', '', '雲端載入中或尚無符合討論串，點擊右上角「發表新討論串」來發問吧！');
-    td.colSpan = 4;
-    td.style.cssText = 'text-align:center;padding:20px';
-    tr.appendChild(td);
-    tb.appendChild(tr);
-    return;
-  }
-  list.forEach(p => {
-    const tr = el('tr', p.pin ? 'row-pin' : '');
-    const tdCat = el('td');
-    tdCat.appendChild(el('span', 'tag', p.cat));
-    const tdTitle = el('td');
-    if (p.pin) tdTitle.appendChild(el('span', 'pin', '置頂'));
-    if (p.askState === 'solved') tdTitle.appendChild(el('span', 'badge-solved', '已解決'));
-    if (p.askState === 'ask') tdTitle.appendChild(el('span', 'badge-ask', '求解中'));
-    const link = el('a', '', p.title);
-    link.style.fontWeight = 'bold';
-    link.onclick = () => openPost(p.id);
-    tdTitle.appendChild(link);
-    const cnt = el('span', '', ' (' + p.cmts.length + ')');
-    cnt.style.color = '#d84315';
-    tdTitle.appendChild(cnt);
-    const tdUser = el('td');
-    tdUser.appendChild(renderAuthorBadge(p.user, p.job, p.titleTag));
-    const tdStat = el('td', '', '👍' + (p.gp || 0) + ' / 💬' + p.cmts.length);
-    tr.append(tdCat, tdTitle, tdUser, tdStat);
-    tb.appendChild(tr);
-  });
-}
-
-function openPost(id, isRefresh) {
-  const idx = posts.findIndex(p => String(p.id) === String(id));
-  if (idx < 0) return;
-  const p = posts.at(idx);
-  curOpenId = String(p.id);
-  if (!isRefresh) {
-    p.views = (p.views || 0) + 1;
-    saveThread(p);
-  }
-  document.getElementById('list-view').style.display = 'none';
-  document.getElementById('create-view').style.display = 'none';
-  document.getElementById('detail-view').style.display = 'block';
-  document.getElementById('crumb').textContent = p.title;
-
-  const box = document.getElementById('detail-content');
-  box.innerHTML = '';
-  const art = el('div', 'article');
-  const bar = el('div', 'art-bar');
-  const authorSpan = el('span');
-  authorSpan.appendChild(el('span', '', '樓主：'));
-  authorSpan.appendChild(renderAuthorBadge(p.user, p.job, p.titleTag));
-  bar.append(el('span', '', '📅 ' + p.date), authorSpan);
-  art.appendChild(bar);
-
-  const head = el('div', 'art-head');
-  const headLeft = el('div');
-  headLeft.appendChild(el('span', 'tag', p.cat));
-  if (p.askState === 'solved') headLeft.appendChild(el('span', 'badge-solved', '已解決'));
-  if (p.askState === 'ask') headLeft.appendChild(el('span', 'badge-ask', '求解中'));
-  headLeft.appendChild(el('span', 'art-title', p.title));
-  const gpBtn = el('button', 'btn-gp', '👍 推 GP (' + (p.gp || 0) + ')');
-  gpBtn.onclick = () => { p.gp = (p.gp || 0) + 1; saveThread(p); };
-  head.append(headLeft, gpBtn);
-  art.appendChild(head);
-
-  art.appendChild(el('div', 'art-body', p.body));
-
-  if (p.bestCmt) {
-    const best = el('div', 'best-ans');
-    const bh = el('div', '', '🏆 樓主採納的最佳解答：');
-    bh.style.cssText = 'font-weight:bold;color:#2e7d32;margin-bottom:3px';
-    best.append(bh, el('div', '', p.bestCmt));
-    art.appendChild(best);
+  document.getElementById('btn-close-login').onclick = closeLoginModal;
+  document.getElementById('btn-cancel-login').onclick = closeLoginModal;
+  document.getElementById('btn-do-login').onclick = async () => {
+    const u = document.getElementById('auth-user').value.trim();
+    const p = document.getElementById('auth-pwd').value.trim();
+    const j = document.getElementById('auth-job').value;
+    const t = document.getElementById('auth-title').value.trim();
+    if (!u || !p) return alert('請輸入「角色暱稱」與「專屬登入密碼」喔！');
+    const docRef = db.collection("users").doc(u);
+    const docSnap = await docRef.get();
+    if (docSnap.exists) {
+      const data = docSnap.data();
+      if (data.pwd !== p) return alert('此角色 ID 已被其他玩家註冊，且密碼不符！');
+    }
+    const acc = { user: u, pwd: p, job: j, titleTag: t };
+    await docRef.set(acc);
+    curUser = acc;
+    saveAuth();
+    closeLoginModal();
+    updateAuthUI();
+    alert('歡迎回來，' + j + ' ' + u + '！（已同步至雲端帳號庫）');
+  };
+  function showList() {
+    curOpenId = null;
+    document.getElementById('list-view').style.display = 'block';
+    document.getElementById('create-view').style.display = 'none';
+    document.getElementById('detail-view').style.display = 'none';
+    document.getElementById('crumb').textContent = curCat === 'all' ? '玩家討論串看板' : curCat;
+    renderList();
   }
 
-  const isOwner = curUser && curUser.user === p.user;
-  const foot = el('div');
-  foot.style.cssText = 'padding:5px 12px;background:#fafafa;border-top:1px solid #eee;display:flex;justify-content:space-between;font-size:11px';
-  foot.appendChild(el('span', '', '人氣 (' + p.views + ')'));
-  if (isOwner) {
-    const delA = el('a', '', '(刪除我的文章)');
-    delA.onclick = () => {
-      if (confirm('確定從雲端永久刪除此討論串？')) {
-        db.collection("threads").doc(String(p.id)).delete();
-        showList();
-      }
-    };
-    foot.appendChild(delA);
+  function openCreate() {
+    if (!curUser) {
+      alert('請先登入你的冒險者角色身分，再發表討論串喔！');
+      openLoginModal();
+      return;
+    }
+    curOpenId = null;
+    document.getElementById('list-view').style.display = 'none';
+    document.getElementById('detail-view').style.display = 'none';
+    document.getElementById('create-view').style.display = 'block';
+    document.getElementById('crumb').textContent = '發表新討論串 / 提問';
+    document.getElementById('sim-box').style.display = 'none';
+    document.getElementById('create-author-display').textContent = curUser.job + ' ' + curUser.user + (curUser.titleTag ? ' 【' + curUser.titleTag + '】' : '');
   }
-  art.appendChild(foot);
 
-  const cmtsDiv = el('div', 'comments');
-  const cTitle = el('div', '', '💬 樓層解答與討論 (' + p.cmts.length + ')');
-  cTitle.style.cssText = 'font-weight:bold;color:#880e4f;margin-bottom:6px';
-  cmtsDiv.appendChild(cTitle);
-
-  if (!p.cmts.length) {
-    const empty = el('div', '', '尚無回覆，快來幫樓主解答！');
-    empty.style.cssText = 'color:#888;margin-bottom:8px';
-    cmtsDiv.appendChild(empty);
-  } else {
-    p.cmts.forEach((c, i) => {
-      const item = el('div', 'cmt-item');
-      const meta = el('div', 'cmt-meta');
-      const leftMeta = el('span');
-      leftMeta.appendChild(el('span', '', '#' + (i + 1) + '樓 '));
-      leftMeta.appendChild(renderAuthorBadge(c.user, c.job, c.titleTag));
-      leftMeta.appendChild(el('span', '', ' (' + c.time + ')'));
-      const acts = el('span');
-      if (isOwner && (p.askState === 'ask' || p.askState === 'solved')) {
-        const bBtn = el('a', '', '(★設為最佳解) ');
-        bBtn.style.color = '#2e7d32';
-        bBtn.onclick = () => { p.askState = 'solved'; p.bestCmt = c.user + '：' + c.text; saveThread(p); };
-        acts.appendChild(bBtn);
-      }
-      const qBtn = el('a', '', '(引用) ');
-      qBtn.onclick = () => { const rb = document.getElementById('r-text'); if (rb) { rb.value += 'Re #' + (i + 1) + '樓 @' + c.user + '：\n'; rb.focus(); } };
-      acts.appendChild(qBtn);
-      if (curUser && curUser.user === c.user) {
-        const dBtn = el('a', '', '(刪除)');
-        dBtn.onclick = () => { if (confirm('刪除此留言？')) { p.cmts.splice(i, 1); saveThread(p); } };
-        acts.appendChild(dBtn);
-      }
-      meta.append(leftMeta, acts);
-      item.appendChild(meta);
-      const txt = el('div', '', c.text);
-      txt.style.whiteSpace = 'pre-line';
-      item.appendChild(txt);
-      if (c.rep) {
-        item.appendChild(el('div', 'owner-rep', '★ 樓主回覆：' + c.rep));
-      } else if (isOwner) {
-        const rWrap = el('div');
-        rWrap.style.textAlign = 'right';
-        const rLink = el('a', '', '(樓主回覆)');
-        rLink.style.cssText = 'font-size:11px;color:#888';
-        rLink.onclick = () => { const r = prompt('輸入樓主回覆：'); if (r !== null) { c.rep = r; saveThread(p); } };
-        rWrap.appendChild(rLink);
-        item.appendChild(rWrap);
-      }
-      cmtsDiv.appendChild(item);
+  function checkSimilar() {
+    const v = document.getElementById('f-title').value.trim().toLowerCase();
+    const box = document.getElementById('sim-box');
+    const list = document.getElementById('sim-list');
+    list.innerHTML = '';
+    if (v.length < 2) { box.style.display = 'none'; return; }
+    const m = posts.filter(p => p.title.toLowerCase().includes(v) || p.body.toLowerCase().includes(v)).slice(0, 4);
+    if (!m.length) { box.style.display = 'none'; return; }
+    box.style.display = 'block';
+    m.forEach(x => {
+      const row = el('div');
+      row.style.cssText = 'padding:3px 0;border-bottom:1px dotted #ffe082';
+      if (x.askState === 'solved') row.appendChild(el('span', 'badge-solved', '已解決'));
+      if (x.askState === 'ask') row.appendChild(el('span', 'badge-ask', '求解中'));
+      const link = el('a', '', x.title);
+      link.style.fontWeight = 'bold';
+      link.onclick = () => openPost(x.id);
+      row.appendChild(link);
+      row.appendChild(el('span', '', ' (' + x.cmts.length + '則回覆)'));
+      list.appendChild(row);
     });
   }
 
-  const formBox = el('div');
-  formBox.style.cssText = 'background:#fff0f3;padding:8px;border:1px solid #f8bbd0';
-  if (curUser) {
-    const who = el('div', '', '回覆身分：' + curUser.job + ' ' + curUser.user);
-    who.style.cssText = 'font-weight:bold;color:#880e4f;margin-bottom:5px;font-size:11px';
-    const rText = el('textarea'); rText.id = 'r-text'; rText.rows = 3; rText.placeholder = '輸入你的回覆或解答...'; rText.style.cssText = 'width:100%;margin-bottom:6px;display:block';
-    const rBtn = el('button', 'btn', '送出回覆 ★');
-    rBtn.onclick = () => {
-      const t = rText.value.trim();
-      if (!t) return alert('請輸入內容！');
-      p.cmts.push({ user: curUser.user, job: curUser.job, titleTag: curUser.titleTag, time: nowStr(), text: t, rep: '' });
-      saveThread(p);
-    };
-    formBox.append(who, rText, rBtn);
-  } else {
-    const tip = el('div', '', '🔒 請先登入冒險者角色後才能參與樓層回覆！ ');
-    const loginLink = el('a', '', '點此立即登入 »');
-    loginLink.style.fontWeight = 'bold';
-    loginLink.onclick = openLoginModal;
-    tip.appendChild(loginLink);
-    formBox.appendChild(tip);
+  function renderList() {
+    const tb = document.getElementById('tbody');
+    tb.innerHTML = '';
+    const kw = document.getElementById('kw').value.trim().toLowerCase();
+    const list = posts.slice().sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0)).filter(p =>
+      (curCat === 'all' || p.cat === curCat) &&
+      (curSt === 'all' || p.askState === curSt) &&
+      (!kw || p.title.toLowerCase().includes(kw) || p.user.toLowerCase().includes(kw) || (p.titleTag && p.titleTag.toLowerCase().includes(kw)))
+    );
+    if (!list.length) {
+      const tr = el('tr');
+      const td = el('td', '', '雲端載入中或尚無符合討論串，點擊右上角「發表新討論串」來發問吧！');
+      td.colSpan = 4;
+      td.style.cssText = 'text-align:center;padding:20px';
+      tr.appendChild(td);
+      tb.appendChild(tr);
+      return;
+    }
+    list.forEach(p => {
+      const tr = el('tr', p.pin ? 'row-pin' : '');
+      const tdCat = el('td');
+      tdCat.appendChild(el('span', 'tag', p.cat));
+      const tdTitle = el('td');
+      if (p.pin) tdTitle.appendChild(el('span', 'pin', '置頂'));
+      if (p.askState === 'solved') tdTitle.appendChild(el('span', 'badge-solved', '已解決'));
+      if (p.askState === 'ask') tdTitle.appendChild(el('span', 'badge-ask', '求解中'));
+      const link = el('a', '', p.title);
+      link.style.fontWeight = 'bold';
+      link.onclick = () => openPost(p.id);
+      tdTitle.appendChild(link);
+      const cnt = el('span', '', ' (' + p.cmts.length + ')');
+      cnt.style.color = '#d84315';
+      tdTitle.appendChild(cnt);
+      const tdUser = el('td');
+      tdUser.appendChild(renderAuthorBadge(p.user, p.job, p.titleTag));
+      const tdStat = el('td', '', '👍' + (p.gp || 0) + ' / 💬' + p.cmts.length);
+      tr.append(tdCat, tdTitle, tdUser, tdStat);
+      tb.appendChild(tr);
+    });
   }
-  cmtsDiv.appendChild(formBox);
-  art.appendChild(cmtsDiv);
-  box.appendChild(art);
-}
 
-document.getElementById('logo-home').onclick = showList;
-document.getElementById('kw').oninput = renderList;
+  function openPost(id, isRefresh) {
+    const idx = posts.findIndex(p => String(p.id) === String(id));
+    if (idx < 0) return;
+    const p = posts.at(idx);
+    curOpenId = String(p.id);
+    if (!isRefresh) { p.views = (p.views || 0) + 1; saveThread(p); }
+    document.getElementById('list-view').style.display = 'none';
+    document.getElementById('create-view').style.display = 'none';
+    document.getElementById('detail-view').style.display = 'block';
+    document.getElementById('crumb').textContent = p.title;
+
+    const box = document.getElementById('detail-content');
+    box.innerHTML = '';
+    const art = el('div', 'article');
+    const bar = el('div', 'art-bar');
+    const authorSpan = el('span');
+    authorSpan.appendChild(el('span', '', '樓主：'));
+    authorSpan.appendChild(renderAuthorBadge(p.user, p.job, p.titleTag));
+    bar.append(el('span', '', '📅 ' + p.date), authorSpan);
+    art.appendChild(bar);
+
+    const head = el('div', 'art-head');
+    const headLeft = el('div');
+    headLeft.appendChild(el('span', 'tag', p.cat));
+    if (p.askState === 'solved') headLeft.appendChild(el('span', 'badge-solved', '已解決'));
+    if (p.askState === 'ask') headLeft.appendChild(el('span', 'badge-ask', '求解中'));
+    headLeft.appendChild(el('span', 'art-title', p.title));
+    const gpBtn = el('button', 'btn-gp', '👍 推 GP (' + (p.gp || 0) + ')');
+    gpBtn.onclick = () => { p.gp = (p.gp || 0) + 1; saveThread(p); };
+    head.append(headLeft, gpBtn);
+    art.appendChild(head);
+
+    art.appendChild(el('div', 'art-body', p.body));
+
+    if (p.bestCmt) {
+      const best = el('div', 'best-ans');
+      const bh = el('div', '', '🏆 樓主採納的最佳解答：');
+      bh.style.cssText = 'font-weight:bold;color:#2e7d32;margin-bottom:3px';
+      best.append(bh, el('div', '', p.bestCmt));
+      art.appendChild(best);
+    }
+
+    const isOwner = curUser && curUser.user === p.user;
+    const foot = el('div');
+    foot.style.cssText = 'padding:5px 12px;background:#fafafa;border-top:1px solid #eee;display:flex;justify-content:space-between;font-size:11px';
+    foot.appendChild(el('span', '', '人氣 (' + p.views + ')'));
+    if (isOwner) {
+      const delA = el('a', '', '(刪除我的文章)');
+      delA.onclick = () => { if (confirm('確定從雲端永久刪除此討論串？')) { db.collection("threads").doc(String(p.id)).delete(); showList(); } };
+      foot.appendChild(delA);
+    }
+    art.appendChild(foot);
+
+    const cmtsDiv = el('div', 'comments');
+    const cTitle = el('div', '', '💬 樓層解答與討論 (' + p.cmts.length + ')');
+    cTitle.style.cssText = 'font-weight:bold;color:#880e4f;margin-bottom:6px';
+    cmtsDiv.appendChild(cTitle);
+
+    if (!p.cmts.length) {
+      const empty = el('div', '', '尚無回覆，快來幫樓主解答！');
+      empty.style.cssText = 'color:#888;margin-bottom:8px';
+      cmtsDiv.appendChild(empty);
+    } else {
+      p.cmts.forEach((c, i) => {
+        const item = el('div', 'cmt-item');
+        const meta = el('div', 'cmt-meta');
+        const leftMeta = el('span');
+        leftMeta.appendChild(el('span', '', '#' + (i + 1) + '樓 '));
+        leftMeta.appendChild(renderAuthorBadge(c.user, c.job, c.titleTag));
+        leftMeta.appendChild(el('span', '', ' (' + c.time + ')'));
+        const acts = el('span');
+        if (isOwner && (p.askState === 'ask' || p.askState === 'solved')) {
+          const bBtn = el('a', '', '(★設為最佳解) ');
+          bBtn.style.color = '#2e7d32';
+          bBtn.onclick = () => { p.askState = 'solved'; p.bestCmt = c.user + '：' + c.text; saveThread(p); };
+          acts.appendChild(bBtn);
+        }
+        const qBtn = el('a', '', '(引用) ');
+        qBtn.onclick = () => { const rb = document.getElementById('r-text'); if (rb) { rb.value += 'Re #' + (i + 1) + '樓 @' + c.user + '：\n'; rb.focus(); } };
+        acts.appendChild(qBtn);
+        if (curUser && curUser.user === c.user) {
+          const dBtn = el('a', '', '(刪除)');
+          dBtn.onclick = () => { if (confirm('刪除此留言？')) { p.cmts.splice(i, 1); saveThread(p); } };
+          acts.appendChild(dBtn);
+        }
+        meta.append(leftMeta, acts);
+        item.appendChild(meta);
+        const txt = el('div', '', c.text);
+        txt.style.whiteSpace = 'pre-line';
+        item.appendChild(txt);
+        if (c.rep) {
+          item.appendChild(el('div', 'owner-rep', '★ 樓主回覆：' + c.rep));
+        } else if (isOwner) {
+          const rWrap = el('div');
+          rWrap.style.textAlign = 'right';
+          const rLink = el('a', '', '(樓主回覆)');
+          rLink.style.cssText = 'font-size:11px;color:#888';
+          rLink.onclick = () => { const r = prompt('輸入樓主回覆：'); if (r !== null) { c.rep = r; saveThread(p); } };
+          rWrap.appendChild(rLink);
+          item.appendChild(rWrap);
+        }
+        cmtsDiv.appendChild(item);
+      });
+    }
+
+    const formBox = el('div');
+    formBox.style.cssText = 'background:#fff0f3;padding:8px;border:1px solid #f8bbd0';
+    if (curUser) {
+      const who = el('div', '', '回覆身分：' + curUser.job + ' ' + curUser.user);
+      who.style.cssText = 'font-weight:bold;color:#880e4f;margin-bottom:5px;font-size:11px';
+      const rText = el('textarea'); rText.id = 'r-text'; rText.rows = 3; rText.placeholder = '輸入你的回覆或解答...'; rText.style.cssText = 'width:100%;margin-bottom:6px;display:block';
+      const rBtn = el('button', 'btn', '送出回覆 ★');
+      rBtn.onclick = () => {
+        const t = rText.value.trim();
+        if (!t) return alert('請輸入內容！');
+        p.cmts.push({ user: curUser.user, job: curUser.job, titleTag: curUser.titleTag, time: nowStr(), text: t, rep: '' });
+        saveThread(p);
+      };
+      formBox.append(who, rText, rBtn);
+    } else {
+      const tip = el('div', '', '🔒 請先登入冒險者角色後才能參與樓層回覆！ ');
+      const loginLink = el('a', '', '點此立即登入 »');
+      loginLink.style.fontWeight = 'bold';
+      loginLink.onclick = openLoginModal;
+      tip.appendChild(loginLink);
+      formBox.appendChild(tip);
+    }
+    cmtsDiv.appendChild(formBox);
+    art.appendChild(cmtsDiv);
+    box.appendChild(art);
+  }
+
+  document.getElementById('logo-home').onclick = showList;
+  document.getElementById('kw').oninput = renderList;
 document.getElementById('btn-clear-kw').onclick = () => { document.getElementById('kw').value = ''; renderList(); };
 document.getElementById('btn-open-create').onclick = openCreate;
 document.getElementById('btn-open-create-2').onclick = openCreate;
@@ -468,3 +447,4 @@ audioEl.play();
 };
 updateAuthUI();
 renderList();
+}
