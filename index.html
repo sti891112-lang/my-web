@@ -1,216 +1,85 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QB之光 - 艾爾私服玩家討論區 ★ 懷舊無名風 ★</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#fce4ec radial-gradient(#f8bbd0 1px,transparent 1px);background-size:16px 16px;font-family:"Microsoft JhengHei",sans-serif;font-size:12px;color:#4a2328;line-height:1.6}
-a{color:#b71c1c;text-decoration:none;cursor:pointer}
-a:hover{color:#ff6f00;text-decoration:underline}
-.topbar{background:linear-gradient(#fff,#f3e5f5);border-bottom:1px solid #d1c4e9;padding:5px 15px;display:flex;justify-content:space-between;align-items:center;font-size:11px;flex-wrap:wrap;gap:6px}
-.user-badge{background:#ffebee;border:1px solid #ef9a9a;padding:1px 7px;border-radius:10px;color:#b71c1c;font-weight:bold}
-.title-tag{background:#fff8e1;border:1px solid #ffe082;color:#e65100;padding:0 5px;border-radius:3px;font-size:10px;margin-left:4px;font-weight:normal}
-.container{max-width:940px;margin:15px auto;background:#fff;border:2px solid #8e0000;box-shadow:4px 4px 0 rgba(142,0,0,.2)}
-.header{background:linear-gradient(135deg,#fff5f5,#ffe0e6,#fff8e1);border-bottom:2px dashed #c62828;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.header-left{display:flex;align-items:center;gap:12px}
-.header-logo{max-height:85px}
-.site-title h1{font-size:20px;color:#9a0007;cursor:pointer}
-.nav-tabs{display:flex;gap:5px;align-self:flex-end;flex-wrap:wrap}
-.nav-tabs a{background:#ffebee;border:1px solid #c62828;border-bottom:none;padding:4px 10px;border-radius:5px 5px 0 0;font-weight:bold}
-.nav-tabs a.active,.nav-tabs a:hover{background:#c62828;color:#fff;text-decoration:none}
-.marquee-box{background:#fffde7;border-bottom:1px solid #fbc02d;padding:4px 10px;color:#d84315;font-weight:bold}
-.main-layout{display:flex;padding:15px;gap:15px}
-.content-col{flex:1;min-width:0}
-.sidebar-col{width:230px;flex-shrink:0}
-.toolbar{display:flex;justify-content:space-between;align-items:center;background:#fff5f7;border:1px solid #f8bbd0;padding:8px 10px;margin-bottom:10px;gap:8px;flex-wrap:wrap}
-.status-bar{display:flex;gap:6px;margin-bottom:10px}
-.status-pill{background:#fff;border:1px solid #e57373;padding:2px 8px;border-radius:12px;font-size:11px;cursor:pointer}
-.status-pill.active{background:#b71c1c;color:#fff}
-.btn{background:#c62828;color:#fff;border:1px solid #8e0000;padding:5px 12px;cursor:pointer;font-size:12px;font-weight:bold}
-.btn:hover{background:#e53935}
-.btn-sub{background:#fff;color:#8e0000;border:1px solid #c62828;padding:3px 8px;cursor:pointer;font-size:11px}
-.btn-gp{background:#fff3e0;color:#e65100;border:1px solid #ffb74d;padding:3px 10px;cursor:pointer;font-size:12px;font-weight:bold;border-radius:3px}
-input,select,textarea{border:1px solid #ccc;padding:5px 7px;font-size:12px;font-family:inherit}
-.create-page{display:none;background:#fffafa;border:2px solid #e57373;padding:14px}
-.form-group{margin-bottom:10px}
-.similar-box{background:#fffde7;border:1px solid #fbc02d;padding:8px;margin-top:6px;display:none}
-.table{width:100%;border-collapse:collapse;border:1px solid #e0e0e0}
-.table th{background:#fce4ec;color:#880e4f;padding:7px 8px;border-bottom:1px solid #f48fb1;text-align:left}
-.table td{padding:9px 8px;border-bottom:1px dotted #e0e0e0}
-.row-pin{background:#fffde7}
-.tag{background:#ffca28;color:#4e342e;padding:1px 5px;font-size:11px;border-radius:3px;font-weight:bold;margin-right:4px}
-.pin{background:#d32f2f;color:#fff;padding:1px 5px;font-size:11px;border-radius:3px;margin-right:4px}
-.badge-ask{background:#ffebee;color:#c62828;border:1px solid #ef9a9a;padding:0 4px;font-size:11px;border-radius:3px;margin-right:4px;font-weight:bold}
-.badge-solved{background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7;padding:0 4px;font-size:11px;border-radius:3px;margin-right:4px;font-weight:bold}
-.detail-box{display:none}
-.article{border:1px solid #e0e0e0}
-.art-bar{background:#fce4ec;padding:5px 12px;display:flex;justify-content:space-between;font-size:11px;color:#880e4f}
-.art-head{padding:12px;border-bottom:1px dashed #ddd;display:flex;justify-content:space-between;align-items:center}
-.art-title{font-size:16px;font-weight:bold;color:#b71c1c}
-.art-body{padding:15px 12px;font-size:13px;white-space:pre-line;min-height:100px}
-.best-ans{margin:0 12px 12px;background:#f1f8e9;border:2px solid #81c784;padding:10px}
-.comments{background:#fffafa;border-top:2px dashed #ef9a9a;padding:12px}
-.cmt-item{background:#fff;border:1px solid #f3e5f5;padding:8px 10px;margin-bottom:8px}
-.cmt-meta{color:#8e0000;font-weight:bold;font-size:11px;border-bottom:1px dotted #eee;margin-bottom:4px;display:flex;justify-content:space-between}
-.owner-rep{background:#fff8e1;border-left:3px solid #ffb300;padding:4px 8px;margin-top:5px;color:#5d4037}
-.side-block{border:1px solid #e57373;margin-bottom:12px}
-.side-title{background:linear-gradient(to right,#b71c1c,#e53935);color:#fff;padding:4px 8px;font-weight:bold}
-.side-body{padding:8px}
-.visitor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center;font-size:10px}
-.visitor-item{border:1px solid #f8bbd0;padding:3px;background:#fff5f8}
-.footer{text-align:center;padding:10px;border-top:1px solid #ddd;background:#f5f5f5;color:#777;font-size:11px}
-
-/* 懷舊登入彈出視窗 */
-.modal-mask{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center}
-.modal-mask.open{display:flex}
-.modal-box{background:#fff;border:2px solid #8e0000;width:360px;max-width:92%;box-shadow:5px 5px 0 rgba(142,0,0,.3)}
-.modal-head{background:linear-gradient(to right,#b71c1c,#e53935);color:#fff;padding:6px 10px;font-weight:bold;display:flex;justify-content:space-between}
-.modal-body{padding:14px}
-@media(max-width:768px){.main-layout{flex-direction:column}.sidebar-col{width:100%}}
-</style>
-</head>
-<body>
-<div class="topbar">
-  <div><strong>QB之光私服小站</strong> | 首頁 ＞ <span id="crumb">玩家討論串看板</span></div>
-  <div id="top-auth-area">
-    <span style="color:#666">目前身分：訪客（未登入）</span>
-    <button class="btn-sub" id="btn-open-login" style="margin-left:6px">🔑 玩家登入 / 註冊</button>
-  </div>
-</div>
-
-<!-- 玩家登入/註冊視窗 -->
-<div class="modal-mask" id="auth-modal">
-  <div class="modal-box">
-    <div class="modal-head">
-      <span>🔑 QB之光 冒險者身分登入 / 註冊</span>
-      <a id="btn-close-login" style="color:#fff">[✖]</a>
-    </div>
-    <div class="modal-body">
-      <div style="background:#fff8e1;border:1px solid #ffe082;padding:6px;font-size:11px;color:#795548;margin-bottom:10px">
-        ※ 首次輸入角色 ID 與密碼將自動註冊；若為已註冊 ID 則需輸入相同密碼方可登入（防止他人冒名）。
-      </div>
-      <div class="form-group">
-        <div style="font-weight:bold;margin-bottom:3px">角色暱稱 (玩家 ID)：</div>
-        <input type="text" id="auth-user" placeholder="例：末日雷文" style="width:100%">
-      </div>
-      <div class="form-group">
-        <div style="font-weight:bold;margin-bottom:3px">專屬登入密碼：</div>
-        <input type="password" id="auth-pwd" placeholder="設定或輸入你的密碼" style="width:100%">
-      </div>
-      <div class="form-group">
-        <div style="font-weight:bold;margin-bottom:3px">選擇代表職業徽章：</div>
-        <select id="auth-job" style="width:100%">
-          <option value="⚔️ 艾索德">⚔️ 艾索德 (領主騎士 / 符文殺手)</option>
-          <option value="🔮 愛莎">🔮 愛莎 (元素導師 / 虛無公主)</option>
-          <option value="🏹 蕾娜">🏹 蕾娜 (風行者 / 守護者)</option>
-          <option value="🔥 雷文">🔥 雷文 (末日武者 / 狂鋒武者)</option>
-          <option value="⚙️ 伊芙">⚙️ 伊芙 (復仇女神 / 創造女帝)</option>
-          <option value="🔫 澄">🔫 澄 (鐵衛聖騎士 / 死亡追擊者)</option>
-          <option value="🦊 艾拉">🦊 艾拉 (帝天 / 冥王)</option>
-          <option value="🗡️ 愛利西斯">🗡️ 愛利西斯 (帝國劍士 / 緋紅復仇者)</option>
-          <option value="⚡ Add">⚡ Add (狂噬者 / 瘋狂靈能者)</option>
-          <option value="👑 露／希爾">👑 露／希爾 (千騎統帥 / 皇家禁衛軍)</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <div style="font-weight:bold;margin-bottom:3px">個人專屬稱號 / 公會 (選填)：</div>
-        <input type="text" id="auth-title" placeholder="例：+12火龍武歐皇、星光契約公會" style="width:100%">
-      </div>
-      <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:12px">
-        <button class="btn-sub" id="btn-cancel-login">取消</button>
-        <button class="btn" id="btn-do-login">確認登入冒險者 ★</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="container">
-  <div class="header">
-    <div class="header-left">
-      <img src="logo.png" class="header-logo" onerror="this.style.display='none'">
-      <div class="site-title">
-        <h1 id="logo-home">★ QB之光 私服玩家討論串 ★</h1>
-        <p>2016經典80級懷舊版・登入角色即可擁有專屬職業徽章與稱號辨識度！</p>
-      </div>
-    </div>
-    <div class="nav-tabs" id="tabs">
-      <a class="active" data-cat="all">全部討論</a>
-      <a data-cat="攻略心得">攻略心得</a>
-      <a data-cat="問題求助">問題求助</a>
-      <a data-cat="組隊交易">組隊交易</a>
-      <a data-cat="公會招生">公會招生</a>
-    </div>
-  </div>
-
-  <div class="marquee-box">
-    <marquee scrollamount="4">【系統公告】請先點擊右上角「🔑 玩家登入 / 註冊」設定你的職業徽章與專屬稱號，發文與蓋樓回覆都會顯示你的專屬身分喔！</marquee>
-  </div>
-
-  <div class="main-layout">
-    <div class="content-col">
-      <div id="list-view">
-        <div class="toolbar">
-          <div style="display:flex;gap:4px;flex:1">
-            <input type="text" id="kw" placeholder="搜尋討論串標題、作者或稱號..." style="flex:1;max-width:250px">
-            <button class="btn-sub" id="btn-clear-kw">清除</button>
-          </div>
-          <button class="btn" id="btn-open-create">✎ 發表新討論串 / 提問</button>
-        </div>
-
-        <div class="status-bar" id="status-bar">
-          <span class="status-pill active" data-st="all">全部狀態</span>
-          <span class="status-pill" data-st="ask">🔴 只看求解中</span>
-          <span class="status-pill" data-st="solved">🟢 只看已解決</span>
-        </div>
-
-        <table class="table">
+=        <table class="table">
           <thead><tr><th width="68">分類</th><th>討論串主題（點擊進入）</th><th width="135">發文冒險者</th><th width="75">GP / 回覆</th></tr></thead>
           <tbody id="tbody"></tbody>
         </table>
       </div>
 
-📝 開啟新討論串 / 提出問題
-« 返回列表
+      <div id="create-view" class="create-page">
+        <div style="display:flex;justify-content:space-between;border-bottom:2px dashed #ef9a9a;padding-bottom:6px;margin-bottom:10px">
+          <strong style="font-size:15px;color:#b71c1c">📝 開啟新討論串 / 提出問題</strong>
+          <button class="btn-sub" id="btn-back-1">« 返回列表</button>
+        </div>
+        <div class="form-group" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span>發文身分：</span>
+          <strong id="create-author-display" style="color:#b71c1c">訪客（請先登入）</strong>
+          <select id="f-cat"><option>問題求助</option><option>攻略心得</option><option>組隊交易</option><option>公會招生</option></select>
+        </div>
+        <div class="form-group">
+          <label style="cursor:pointer;font-weight:bold;color:#c62828"><input type="checkbox" id="f-is-ask" checked> 標記為「求解中」提問串（可採納最佳解答）</label>
+        </div>
+        <div class="form-group">
+          <input type="text" id="f-title" placeholder="輸入問題或討論標題（打字會自動比對是否有人問過）..." style="width:100%">
+          <div class="similar-box" id="sim-box">
+            <div style="font-weight:bold;color:#e65100;margin-bottom:4px">⚠️ 系統偵測到類似的討論串，建議先點進去看看是否已有解答：</div>
+            <div id="sim-list"></div>
+          </div>
+        </div>
+        <div class="form-group"><textarea id="f-body" rows="6" placeholder="詳細描述你的問題、等級、職業或分享內容..." style="width:100%"></textarea></div>
+        <div style="display:flex;justify-content:space-between">
+          <label><input type="checkbox" id="f-pin"> 置頂討論串</label>
+          <div>
+            <button class="btn-sub" id="btn-cancel-create">取消</button>
+            <button class="btn" id="btn-submit-post">確認發表討論串 ★</button>
+          </div>
+        </div>
+      </div>
 
+      <div id="detail-view" class="detail-box">
+        <div class="toolbar">
+          <a id="btn-back-2"><strong>« 返回討論串列表</strong></a>
+          <button class="btn-sub" id="btn-open-create-2">✎ 我也要發問 / 開新串</button>
+        </div>
+        <div id="detail-content"></div>
+      </div>
+    </div>
 
-發文身分：
-訪客（請先登入）
-問題求助攻略心得組隊交易公會招生
+    <div class="sidebar-col">
+      <div class="side-block">
+        <div class="side-title">🪪 我的冒險者名片</div>
+        <div class="side-body" id="side-profile-box">
+          <p>尚未登入角色身分</p>
+          <button class="btn" style="width:100%;margin-top:6px" id="btn-side-login">🔑 立即登入 / 註冊</button>
+        </div>
+      </div>
 
- 標記為「求解中」提問串（可採納最佳解答）
-⚠️ 系統偵測到類似的討論串，建議先點進去看看是否已有解答：
+      <div class="side-block">
+        <div class="side-title">♪ 懷舊背景音樂盒 (多首輪播)</div>
+        <div class="side-body">
+          <div id="m-name" style="font-weight:bold;color:#880e4f;margin-bottom:5px">♪ 第 1 首 (bgm1.mp3)</div>
+          <audio id="mp3" src="bgm1.mp3" controls style="width:100%;height:32px;margin-bottom:6px"></audio>
+          <div style="display:flex;gap:4px;margin-bottom:6px">
+            <button class="btn-sub" style="flex:1" id="btn-prev-song">⏮ 上一首</button>
+            <button class="btn-sub" style="flex:1" id="btn-next-song">⏭ 下一首</button>
+          </div>
+          <button class="btn" style="width:100%" id="btn-pick-mp3">📂 載入本機音樂檔</button>
+          <input type="file" id="pick-mp3" accept="audio/*" multiple style="display:none">
+        </div>
+      </div>
 
+      <div class="side-block">
+        <div class="side-title">★ 站長資訊 & 快捷操作</div>
+        <div class="side-body">
+          <p><strong>版本：</strong>2016 經典 Lv.80 上限</p>
+          <p><strong>開放：</strong>艾索德 ～ 露／希爾</p>
+          <p style="margin-top:6px"><a id="side-create">» 開啟新討論串提問</a></p>
+          <p><a id="side-reset">» 重置預設經典討論串</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">Copyright © 2026 QB之光懷舊玩家討論區 ｜ 致敬經典無名小站與巴哈姆特討論風</div>
+</div>
 
-
-
- 置頂討論串
-取消
-確認發表討論串 ★
-
-
-« 返回討論串列表
-✎ 我也要發問 / 開新串
-
-
-
-🪪 我的冒險者名片
-尚未登入角色身分
-🔑 立即登入 / 註冊
-
-♪ 懷舊背景音樂盒 (多首輪播)
-
-♪ 第 1 首 (bgm1.mp3)
-⏮ 上一首
-⏭ 下一首
-
-📂 載入本機音樂檔
-
-
-★ 站長資訊 & 快捷操作
-版本：2016 經典 Lv.80 上限
-開放：艾索德 ～ 露／希爾
-» 開啟新討論串提問
-» 重置預設經典討論串
-Copyright © 2026 QB之光懷舊玩家討論區 ｜ 致敬經典無名小站與巴哈姆特討論風
+<script src="app.js"></script>
+</body>
+</html>
