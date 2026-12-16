@@ -83,11 +83,10 @@ function startForum() {
       adm.style.cssText = 'background:#c62828;color:#fff;border-color:#8e0000;font-weight:bold';
       wrap.appendChild(adm);
     } else if (titleTag) {
-      wrap.appendChild(el('span', 'title-tag', titleTag));
+      wrap.appendChild(el('span', 'title-tag', titleTag));function updateAuthUI()
     }
     return wrap;
   }
-
   function updateAuthUI() {
     const topArea = document.getElementById('top-auth-area');
     const sideBox = document.getElementById('side-profile-box');
@@ -101,13 +100,23 @@ function startForum() {
       outBtn.style.marginLeft = '6px';
       outBtn.onclick = () => { curUser = null; saveAuth(); updateAuthUI(); showList(); };
       topArea.appendChild(outBtn);
-
+      sideBox.appendChild(renderAvatarSVG(curUser.avatar, curUser.job, 76));
       sideBox.appendChild(el('p', '', isAdmin() ? '權限：🛡️ 最高管理員模式' : '狀態：🟢 雲端連線中'));
       sideBox.appendChild(el('p', '', '角色：' + curUser.user));
       sideBox.appendChild(el('p', '', '職業：' + curUser.job));
       if (curUser.titleTag) sideBox.appendChild(el('p', '', '稱號：【' + curUser.titleTag + '】'));
+      const wardBtn = el('button', 'btn', '👗 勇者衣櫃 (換裝造型)');
+      wardBtn.style.cssText = 'width:100%;margin-top:6px';
+      wardBtn.onclick = () => openWardrobeModal(curUser, async (newAv) => {
+        curUser.avatar = newAv;
+        saveAuth();
+        if (db && !isAdmin()) await db.collection("users").doc(curUser.user).set(curUser, { merge: true });
+        updateAuthUI();
+        alert('✨ 新造型已儲存並同步至雲端！');
+      });
+      sideBox.appendChild(wardBtn);
       const editBtn = el('button', 'btn-sub', '✏️ 修改職業 / 稱號');
-      editBtn.style.cssText = 'width:100%;margin-top:6px';
+      editBtn.style.cssText = 'width:100%;margin-top:4px';
       editBtn.onclick = openLoginModal;
       sideBox.appendChild(editBtn);
     } else {
@@ -124,7 +133,6 @@ function startForum() {
       sideBox.appendChild(sBtn);
     }
   }
-
   function openLoginModal() {
     document.getElementById('auth-modal').classList.add('open');
     if (curUser) {
@@ -394,10 +402,14 @@ function startForum() {
           acts.appendChild(dBtn);
         }
         meta.append(leftMeta, acts);
-        item.appendChild(meta);
+        item.appendChild(meta);        const bodyRow = el('div');
+        bodyRow.style.cssText = 'display:flex;gap:10px;align-items:flex-start;margin-top:4px';
+        bodyRow.appendChild(renderAvatarSVG(c.avatar, c.job, 54));
         const txt = el('div', '', c.text);
-        txt.style.whiteSpace = 'pre-line';
-        item.appendChild(txt);
+        txt.style.cssText = 'white-space:pre-line;flex:1';
+        bodyRow.appendChild(txt);
+        item.appendChild(bodyRow);
+
         if (c.rep) {
           item.appendChild(el('div', 'owner-rep', '★ 樓主回覆：' + c.rep));
         } else if (canManagePost) {
@@ -423,7 +435,7 @@ function startForum() {
       rBtn.onclick = () => {
         const t = rText.value.trim();
         if (!t) return alert('請輸入內容！');
-        p.cmts.push({ user: curUser.user, job: curUser.job, titleTag: curUser.titleTag, time: nowStr(), text: t, rep: '' });
+       p.cmts.push({ user: curUser.user, job: curUser.job, titleTag: curUser.titleTag, avatar: curUser.avatar || null, time: nowStr(), text: t, rep: '' });
         saveThread(p);
       };
       formBox.append(who, rText, rBtn);
@@ -482,7 +494,7 @@ const newId = String(Date.now());
 const np = {
 id: newId, pin: isAdmin() ? document.getElementById('f-pin').checked : false, cat: document.getElementById('f-cat').value,
 askState: document.getElementById('f-is-ask').checked ? 'ask' : 'none', bestCmt: '',
-user: curUser.user, job: curUser.job, titleTag: curUser.titleTag, gp: 1, gpUsers: new Array(curUser.user), date: nowStr(), title: title, body: body, views: 1, cmts: new Array()
+user: curUser.user, job: curUser.job, titleTag: curUser.titleTag,avatar: curUser.avatar || null, gp: 1, gpUsers: new Array(curUser.user), date: nowStr(), title: title, body: body, views: 1, cmts: new Array()
 };
 saveThread(np);
 document.getElementById('f-title').value = '';
