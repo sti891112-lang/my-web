@@ -1,24 +1,54 @@
-const p1 = {id:1,pin:true,cat:"攻略心得",askState:"none",bestCmt:"",user:"契約使者QB",job:"👑 露／希爾",titleTag:"QB之光站長",gp:88,date:"2026/12/16 07:30",title:"【置頂】QB之光 2016 懷舊80級版本｜衝等路線與火龍武懶人包！",body:"歡迎回到 2016 經典 Lv.80 版本！\n\n1. 衝等路線：Lv.1-35 魔奇至厄泰拉解轉職 → Lv.36-60 沛塔至哈梅爾 → Lv.61-80 桑德斯與拉諾斯組隊刷本。\n2. 畢業神裝：平民首選隱藏副本套裝（巨龍/赫尼爾）；頂尖推薦「佩爾奇薩斯（貪欲之姿）」火龍武器與冰裝，紅金龍翼超帥！",views:2890,cmts:new Array()};
+const firebaseConfig = {
+  apiKey: "AIzaSyAqpx-cm9EfSk0swA_jkRc0wta5S_cDhA",
+  authDomain: "https://firebaseapp.com",
+  projectId: "qb123-a233c",
+  storageBucket: "qb123-a233c.firebasestorage.app",
+  messagingSenderId: "643390050240",
+  appId: "1:643390050240:web:aa421658ccd46a1a8a8878"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+const p1 = {id:"1",pin:true,cat:"攻略心得",askState:"none",bestCmt:"",user:"契約使者QB",job:"👑 露／希爾",titleTag:"QB之光站長",gp:88,date:"2026/12/16 07:30",title:"【置頂】QB之光 2016 懷舊80級版本｜衝等路線與火龍武懶人包！",body:"歡迎回到 2016 經典 Lv.80 版本！\n\n1. 衝等路線：Lv.1-35 魔奇至厄泰拉解轉職 → Lv.36-60 沛塔至哈梅爾 → Lv.61-80 桑德斯與拉諾斯組隊刷本。\n2. 畢業神裝：平民首選隱藏副本套裝（巨龍/赫尼爾）；頂尖推薦「佩爾奇薩斯（貪欲之姿）」火龍武器與冰裝，紅金龍翼超帥！",views:2890,cmts:new Array()};
 p1.cmts.push({user:"末日武者BM",job:"🔥 雷文",titleTag:"+12火龍武",time:"2026/12/16 07:45",text:"昨晚剛把雷文練到80等，火龍武外觀真的太帥了！",rep:"恭喜滿等！晚上8點一起打佩爾奇薩斯！"});
 
-const p2 = {id:2,pin:false,cat:"問題求助",askState:"solved",bestCmt:"紅蓮業火：推薦先做隱藏副本套裝（巨龍或赫尼爾）強化到+8過渡，存夠材料再直接換佩爾奇薩斯火龍武，CP值最高！",user:"新手小劍士",job:"⚔️ 艾索德",titleTag:"80等萌新",gp:25,date:"2026/12/15 22:15",title:"請問剛滿 80 等雷文，隱藏副本套裝跟火龍武要先做哪一套？",body:"剛練滿 80 等資源還不多，想請問各位老手大大，應該先做隱藏套裝還是直接拚佩爾奇薩斯火龍武？",views:640,cmts:new Array()};
+const p2 = {id:"2",pin:false,cat:"問題求助",askState:"solved",bestCmt:"紅蓮業火：推薦先做隱藏副本套裝（巨龍或赫尼爾）強化到+8過渡，存夠材料再直接換佩爾奇薩斯火龍武，CP值最高！",user:"新手小劍士",job:"⚔️ 艾索德",titleTag:"80等萌新",gp:25,date:"2026/12/15 22:15",title:"請問剛滿 80 等雷文，隱藏副本套裝跟火龍武要先做哪一套？",body:"剛練滿 80 等資源還不多，想請問各位老手大大，應該先做隱藏套裝還是直接拚佩爾奇薩斯火龍武？",views:640,cmts:new Array()};
 p2.cmts.push({user:"紅蓮業火",job:"🔥 雷文",titleTag:"攻略達人",time:"2026/12/15 22:30",text:"推薦先做隱藏副本套裝（巨龍或赫尼爾）強化到+8過渡，存夠材料再直接換佩爾奇薩斯火龍武，CP值最高！",rep:""});
 
-const p3 = {id:3,pin:false,cat:"問題求助",askState:"ask",bestCmt:"",user:"愛莎萌新",job:"🔮 愛莎",titleTag:"元素導師",gp:12,date:"2026/12/16 08:10",title:"元素導師 80 等刷圖技能欄位要怎麼配置比較順？",body:"剛轉職成元素導師，想問大家刷拉諾斯跟隱藏副本時，超越欄位跟一般技能都帶哪幾招清怪最快？",views:185,cmts:new Array()};
+const p3 = {id:"3",pin:false,cat:"問題求助",askState:"ask",bestCmt:"",user:"愛莎萌新",job:"🔮 愛莎",titleTag:"元素導師",gp:12,date:"2026/12/16 08:10",title:"元素導師 80 等刷圖技能欄位要怎麼配置比較順？",body:"剛轉職成元素導師，想問大家刷拉諾斯跟隱藏副本時，超越欄位跟一般技能都帶哪幾招清怪最快？",views:185,cmts:new Array()};
 
-const p4 = {id:4,pin:false,cat:"組隊交易",askState:"none",bestCmt:"",user:"艾拉小狐狸",job:"🦊 艾拉",titleTag:"星光契約公會",gp:19,date:"2026/12/15 19:40",title:"【組隊】每晚 8 點隱藏副本＋赫尼爾時空固定團！缺 1 控場或輸出",body:"目前有帝天、千騎統帥、狂噬者，徵求 1 位夥伴每晚 20:00 一起刷隱藏副本每日任務，意者在下方留言 ID！",views:612,cmts:new Array()};
+const p4 = {id:"4",pin:false,cat:"組隊交易",askState:"none",bestCmt:"",user:"艾拉小狐狸",job:"🦊 艾拉",titleTag:"星光契約公會",gp:19,date:"2026/12/15 19:40",title:"【組隊】每晚 8 點隱藏副本＋赫尼爾時空固定團！缺 1 控場或輸出",body:"目前有帝天、千騎統帥、狂噬者，徵求 1 位夥伴每晚 20:00 一起刷隱藏副本每日任務，意者在下方留言 ID！",views:612,cmts:new Array()};
 
 const initData = new Array(p1, p2, p3, p4);
-let posts = JSON.parse(localStorage.getItem('qb_baha_v10')) || initData;
-let usersDB = JSON.parse(localStorage.getItem('qb_users_v2')) || new Object();
-let curUser = JSON.parse(localStorage.getItem('qb_cur_user_v2')) || null;
-let curCat = 'all', curSt = 'all';
+let posts = new Array();
+let curUser = JSON.parse(localStorage.getItem('qb_cur_user_cloud')) || null;
+let curCat = 'all', curSt = 'all', curOpenId = null;
 
-function save() { localStorage.setItem('qb_baha_v10', JSON.stringify(posts)); }
-function saveAuth() {
-  localStorage.setItem('qb_users_v2', JSON.stringify(usersDB));
-  localStorage.setItem('qb_cur_user_v2', JSON.stringify(curUser));
+// 即時監聽雲端所有討論串（全玩家同步更新）
+db.collection("threads").orderBy("id", "desc").onSnapshot((snap) => {
+  if (snap.empty) {
+    initData.forEach(item => db.collection("threads").doc(String(item.id)).set(item));
+  } else {
+    const arr = new Array();
+    snap.forEach(doc => arr.push(doc.data()));
+    posts = arr;
+    if (curOpenId) {
+      openPost(curOpenId, true);
+    } else if (document.getElementById('list-view').style.display !== 'none') {
+      renderList();
+    }
+  }
+});
+
+function saveThread(p) {
+  db.collection("threads").doc(String(p.id)).set(p);
 }
+
+function saveAuth() {
+  localStorage.setItem('qb_cur_user_cloud', JSON.stringify(curUser));
+}
+
 function nowStr() {
   const d = new Date();
   return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
@@ -56,7 +86,7 @@ function updateAuthUI() {
     outBtn.onclick = () => { curUser = null; saveAuth(); updateAuthUI(); showList(); };
     topArea.appendChild(outBtn);
 
-    sideBox.appendChild(el('p', '', '狀態：🟢 已登入冒險者'));
+    sideBox.appendChild(el('p', '', '狀態：🟢 雲端連線中'));
     sideBox.appendChild(el('p', '', '角色：' + curUser.user));
     sideBox.appendChild(el('p', '', '職業：' + curUser.job));
     if (curUser.titleTag) sideBox.appendChild(el('p', '', '稱號：【' + curUser.titleTag + '】'));
@@ -65,13 +95,13 @@ function updateAuthUI() {
     editBtn.onclick = openLoginModal;
     sideBox.appendChild(editBtn);
   } else {
-    topArea.appendChild(el('span', '', '目前身分：訪客（未登入）'));
+    topArea.appendChild(el('span', '', '🟢 雲端已連線 ｜ 訪客（未登入）'));
     const inBtn = el('button', 'btn-sub', '🔑 玩家登入 / 註冊');
     inBtn.style.marginLeft = '6px';
     inBtn.onclick = openLoginModal;
     topArea.appendChild(inBtn);
 
-    sideBox.appendChild(el('p', '', '登入後發文與留言將自動顯示你的職業徽章與專屬稱號！'));
+    sideBox.appendChild(el('p', '', '登入後發文與留言將永久保存並顯示專屬職業徽章！'));
     const sBtn = el('button', 'btn', '🔑 立即登入 / 註冊');
     sBtn.style.cssText = 'width:100%;margin-top:6px';
     sBtn.onclick = openLoginModal;
@@ -92,23 +122,29 @@ function closeLoginModal() { document.getElementById('auth-modal').classList.rem
 
 document.getElementById('btn-close-login').onclick = closeLoginModal;
 document.getElementById('btn-cancel-login').onclick = closeLoginModal;
-document.getElementById('btn-do-login').onclick = () => {
+document.getElementById('btn-do-login').onclick = async () => {
   const u = document.getElementById('auth-user').value.trim();
   const p = document.getElementById('auth-pwd').value.trim();
   const j = document.getElementById('auth-job').value;
   const t = document.getElementById('auth-title').value.trim();
   if (!u || !p) return alert('請輸入「角色暱稱」與「專屬登入密碼」喔！');
-  const existing = Reflect.get(usersDB, u);
-  if (existing && existing.pwd !== p) return alert('此角色 ID 已被註冊，且密碼不符！');
+
+  const docRef = db.collection("users").doc(u);
+  const docSnap = await docRef.get();
+  if (docSnap.exists) {
+    const data = docSnap.data();
+    if (data.pwd !== p) return alert('此角色 ID 已被其他玩家註冊，且密碼不符！');
+  }
   const acc = { user: u, pwd: p, job: j, titleTag: t };
-  Reflect.set(usersDB, u, acc);
+  await docRef.set(acc);
   curUser = acc;
   saveAuth();
   closeLoginModal();
   updateAuthUI();
-  alert('歡迎回來，' + j + ' ' + u + '！');
+  alert('歡迎回來，' + j + ' ' + u + '！（已同步至雲端帳號庫）');
 };
 function showList() {
+  curOpenId = null;
   document.getElementById('list-view').style.display = 'block';
   document.getElementById('create-view').style.display = 'none';
   document.getElementById('detail-view').style.display = 'none';
@@ -122,6 +158,7 @@ function openCreate() {
     openLoginModal();
     return;
   }
+  curOpenId = null;
   document.getElementById('list-view').style.display = 'none';
   document.getElementById('detail-view').style.display = 'none';
   document.getElementById('create-view').style.display = 'block';
@@ -164,7 +201,7 @@ function renderList() {
   );
   if (!list.length) {
     const tr = el('tr');
-    const td = el('td', '', '找不到討論串，點擊右上角「發表新討論串」來發問吧！');
+    const td = el('td', '', '雲端載入中或尚無符合討論串，點擊右上角「發表新討論串」來發問吧！');
     td.colSpan = 4;
     td.style.cssText = 'text-align:center;padding:20px';
     tr.appendChild(td);
@@ -194,12 +231,15 @@ function renderList() {
   });
 }
 
-function openPost(id) {
-  const idx = posts.findIndex(p => p.id === id);
+function openPost(id, isRefresh) {
+  const idx = posts.findIndex(p => String(p.id) === String(id));
   if (idx < 0) return;
   const p = posts.at(idx);
-  p.views++;
-  save();
+  curOpenId = String(p.id);
+  if (!isRefresh) {
+    p.views = (p.views || 0) + 1;
+    saveThread(p);
+  }
   document.getElementById('list-view').style.display = 'none';
   document.getElementById('create-view').style.display = 'none';
   document.getElementById('detail-view').style.display = 'block';
@@ -222,7 +262,7 @@ function openPost(id) {
   if (p.askState === 'ask') headLeft.appendChild(el('span', 'badge-ask', '求解中'));
   headLeft.appendChild(el('span', 'art-title', p.title));
   const gpBtn = el('button', 'btn-gp', '👍 推 GP (' + (p.gp || 0) + ')');
-  gpBtn.onclick = () => { p.gp = (p.gp || 0) + 1; save(); openPost(p.id); };
+  gpBtn.onclick = () => { p.gp = (p.gp || 0) + 1; saveThread(p); };
   head.append(headLeft, gpBtn);
   art.appendChild(head);
 
@@ -242,7 +282,12 @@ function openPost(id) {
   foot.appendChild(el('span', '', '人氣 (' + p.views + ')'));
   if (isOwner) {
     const delA = el('a', '', '(刪除我的文章)');
-    delA.onclick = () => { if (confirm('確定刪除此討論串？')) { posts = posts.filter(x => x.id !== p.id); save(); showList(); } };
+    delA.onclick = () => {
+      if (confirm('確定從雲端永久刪除此討論串？')) {
+        db.collection("threads").doc(String(p.id)).delete();
+        showList();
+      }
+    };
     foot.appendChild(delA);
   }
   art.appendChild(foot);
@@ -268,7 +313,7 @@ function openPost(id) {
       if (isOwner && (p.askState === 'ask' || p.askState === 'solved')) {
         const bBtn = el('a', '', '(★設為最佳解) ');
         bBtn.style.color = '#2e7d32';
-        bBtn.onclick = () => { p.askState = 'solved'; p.bestCmt = c.user + '：' + c.text; save(); openPost(p.id); };
+        bBtn.onclick = () => { p.askState = 'solved'; p.bestCmt = c.user + '：' + c.text; saveThread(p); };
         acts.appendChild(bBtn);
       }
       const qBtn = el('a', '', '(引用) ');
@@ -276,7 +321,7 @@ function openPost(id) {
       acts.appendChild(qBtn);
       if (curUser && curUser.user === c.user) {
         const dBtn = el('a', '', '(刪除)');
-        dBtn.onclick = () => { if (confirm('刪除此留言？')) { p.cmts.splice(i, 1); save(); openPost(p.id); } };
+        dBtn.onclick = () => { if (confirm('刪除此留言？')) { p.cmts.splice(i, 1); saveThread(p); } };
         acts.appendChild(dBtn);
       }
       meta.append(leftMeta, acts);
@@ -291,7 +336,7 @@ function openPost(id) {
         rWrap.style.textAlign = 'right';
         const rLink = el('a', '', '(樓主回覆)');
         rLink.style.cssText = 'font-size:11px;color:#888';
-        rLink.onclick = () => { const r = prompt('輸入樓主回覆：'); if (r !== null) { c.rep = r; save(); openPost(p.id); } };
+        rLink.onclick = () => { const r = prompt('輸入樓主回覆：'); if (r !== null) { c.rep = r; saveThread(p); } };
         rWrap.appendChild(rLink);
         item.appendChild(rWrap);
       }
@@ -310,8 +355,7 @@ function openPost(id) {
       const t = rText.value.trim();
       if (!t) return alert('請輸入內容！');
       p.cmts.push({ user: curUser.user, job: curUser.job, titleTag: curUser.titleTag, time: nowStr(), text: t, rep: '' });
-      save();
-      openPost(p.id);
+      saveThread(p);
     };
     formBox.append(who, rText, rBtn);
   } else {
@@ -337,7 +381,12 @@ document.getElementById('btn-back-1').onclick = showList;
 document.getElementById('btn-back-2').onclick = showList;
 document.getElementById('btn-cancel-create').onclick = showList;
 document.getElementById('f-title').oninput = checkSimilar;
-document.getElementById('side-reset').onclick = () => { if (confirm('重置回預設討論串？')) { posts = JSON.parse(JSON.stringify(initData)); save(); showList(); } };
+document.getElementById('side-reset').onclick = () => {
+if (confirm('將預設討論串重新同步至雲端？')) {
+initData.forEach(item => db.collection("threads").doc(String(item.id)).set(item));
+showList();
+}
+};
 document.querySelectorAll('#tabs a').forEach(a => {
 a.onclick = () => {
 curCat = a.getAttribute('data-cat');
@@ -359,16 +408,16 @@ if (!curUser) return openLoginModal();
 const title = document.getElementById('f-title').value.trim();
 const body = document.getElementById('f-body').value.trim();
 if (!title || !body) return alert('請輸入標題與內容！');
+const newId = String(Date.now());
 const np = {
-id: Date.now(), pin: document.getElementById('f-pin').checked, cat: document.getElementById('f-cat').value,
+id: newId, pin: document.getElementById('f-pin').checked, cat: document.getElementById('f-cat').value,
 askState: document.getElementById('f-is-ask').checked ? 'ask' : 'none', bestCmt: '',
 user: curUser.user, job: curUser.job, titleTag: curUser.titleTag, gp: 1, date: nowStr(), title: title, body: body, views: 1, cmts: new Array()
 };
-posts.unshift(np);
-save();
+saveThread(np);
 document.getElementById('f-title').value = '';
 document.getElementById('f-body').value = '';
-openPost(np.id);
+curOpenId = newId;
 };
 const totalSongs = 5;
 let songIdx = 1, customFiles = new Array();
