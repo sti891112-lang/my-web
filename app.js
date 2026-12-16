@@ -9,10 +9,10 @@ const p3 = {id:3,pin:false,cat:"問題求助",askState:"ask",bestCmt:"",user:"�
 const p4 = {id:4,pin:false,cat:"組隊交易",askState:"none",bestCmt:"",user:"艾拉小狐狸",pwd:"",gp:19,date:"2026/12/15 19:40",title:"【組隊】每晚 8 點隱藏副本＋赫尼爾時空固定團！缺 1 控場或輸出",body:"目前有帝天、千騎統帥、狂噬者，徵求 1 位夥伴每晚 20:00 一起刷隱藏副本每日任務，意者在下方留言 ID！",views:612,cmts:new Array()};
 
 const initData = new Array(p1, p2, p3, p4);
-let posts = JSON.parse(localStorage.getItem('qb_baha_v6')) || initData;
+let posts = JSON.parse(localStorage.getItem('qb_baha_v7')) || initData;
 let curCat = 'all', curSt = 'all';
 
-function save() { localStorage.setItem('qb_baha_v6', JSON.stringify(posts)); }
+function save() { localStorage.setItem('qb_baha_v7', JSON.stringify(posts)); }
 function nowStr() {
   const d = new Date();
   return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
@@ -94,7 +94,7 @@ function renderList() {
     link.style.fontWeight = 'bold';
     link.onclick = () => openPost(p.id);
     tdTitle.appendChild(link);
-    const cnt = el('span', '', ' [' + p.cmts.length + ']');
+    const cnt = el('span', '', ' (' + p.cmts.length + ')');
     cnt.style.color = '#d84315';
     tdTitle.appendChild(cnt);
     const tdUser = el('td', '', p.user);
@@ -146,7 +146,7 @@ function openPost(id) {
 
   const foot = el('div');
   foot.style.cssText = 'padding:5px 12px;background:#fafafa;border-top:1px solid #eee;display:flex;justify-content:space-between;font-size:11px';
-  const delA = el('a', '', '[刪除文章]');
+  const delA = el('a', '', '(刪除文章)');
   delA.onclick = () => {
     if (p.pwd) { const pw = prompt('請輸入刪文密碼：'); if (pw !== p.pwd) return alert('密碼錯誤！'); }
     else if (!confirm('確定刪除此討論串？')) return;
@@ -172,7 +172,7 @@ function openPost(id) {
       const meta = el('div', 'cmt-meta');
       const acts = el('span');
       if (p.askState === 'ask' || p.askState === 'solved') {
-        const bBtn = el('a', '', '[★設為最佳解] ');
+        const bBtn = el('a', '', '(★設為最佳解) ');
         bBtn.style.color = '#2e7d32';
         bBtn.onclick = () => {
           if (p.pwd) { const pw = prompt('請輸入樓主文章密碼：'); if (pw !== p.pwd) return alert('密碼錯誤！'); }
@@ -183,9 +183,9 @@ function openPost(id) {
         };
         acts.appendChild(bBtn);
       }
-      const qBtn = el('a', '', '[引用] ');
+      const qBtn = el('a', '', '(引用) ');
       qBtn.onclick = () => { const rb = document.getElementById('r-text'); rb.value += 'Re #' + (i + 1) + '樓 @' + c.user + '：\n'; rb.focus(); };
-      const dBtn = el('a', '', '[刪除]');
+      const dBtn = el('a', '', '(刪除)');
       dBtn.onclick = () => { if (confirm('刪除此留言？')) { p.cmts.splice(i, 1); save(); openPost(p.id); } };
       acts.append(qBtn, dBtn);
       meta.append(el('span', '', '#' + (i + 1) + '樓 ' + c.user + ' (' + c.time + ')'), acts);
@@ -200,7 +200,7 @@ function openPost(id) {
       } else {
         const rWrap = el('div');
         rWrap.style.textAlign = 'right';
-        const rLink = el('a', '', '[樓主回覆]');
+        const rLink = el('a', '', '(樓主回覆)');
         rLink.style.cssText = 'font-size:11px;color:#888';
         rLink.onclick = () => { const r = prompt('輸入樓主回覆：'); if (r !== null) { c.rep = r; save(); openPost(p.id); } };
         rWrap.appendChild(rLink);
