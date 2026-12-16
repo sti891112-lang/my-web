@@ -13,7 +13,7 @@ a:hover{color:#ff6f00;text-decoration:underline}
 .header{background:linear-gradient(135deg,#fff5f5,#ffe0e6,#fff8e1);border-bottom:2px dashed #c62828;padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
 .header-left{display:flex;align-items:center;gap:12px}
 .header-logo{max-height:85px}
-.site-title h1{font-size:20px;color:#9a0007}
+.site-title h1{font-size:20px;color:#9a0007;cursor:pointer}
 .nav-tabs{display:flex;gap:5px;align-self:flex-end}
 .nav-tabs a{background:#ffebee;border:1px solid #c62828;border-bottom:none;padding:4px 10px;border-radius:5px 5px 0 0;font-weight:bold}
 .nav-tabs a.active,.nav-tabs a:hover{background:#c62828;color:#fff;text-decoration:none}
@@ -21,11 +21,12 @@ a:hover{color:#ff6f00;text-decoration:underline}
 .main-layout{display:flex;padding:15px;gap:15px}
 .content-col{width:650px}
 .sidebar-col{width:225px}
-.toolbar{display:flex;justify-content:space-between;background:#fff5f7;border:1px solid #f8bbd0;padding:8px 10px;margin-bottom:10px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;background:#fff5f7;border:1px solid #f8bbd0;padding:8px 10px;margin-bottom:10px}
 .btn{background:#c62828;color:#fff;border:1px solid #8e0000;padding:4px 12px;cursor:pointer;font-size:12px;font-weight:bold}
 .btn:hover{background:#e53935}
 .btn-sub{background:#fff;color:#8e0000;border:1px solid #c62828;padding:3px 8px;cursor:pointer;font-size:11px}
 .btn-gp{background:#fff3e0;color:#e65100;border:1px solid #ffb74d;padding:2px 8px;cursor:pointer;font-size:11px;font-weight:bold;border-radius:3px}
+.btn-gp:hover{background:#ffe0b2}
 input,select,textarea{border:1px solid #ccc;padding:4px 6px;font-size:12px;font-family:inherit}
 .post-form{background:#fff8f8;border:2px solid #e57373;padding:12px;margin-bottom:14px;display:none}
 .post-form.open{display:block}
@@ -33,6 +34,7 @@ input,select,textarea{border:1px solid #ccc;padding:4px 6px;font-size:12px;font-
 .table{width:100%;border-collapse:collapse;border:1px solid #e0e0e0}
 .table th{background:#fce4ec;color:#880e4f;padding:6px 8px;border-bottom:1px solid #f48fb1;text-align:left}
 .table td{padding:8px;border-bottom:1px dotted #e0e0e0}
+.table tr:hover{background:#fff9fa}
 .row-pin{background:#fffde7}
 .tag{background:#ffca28;color:#4e342e;padding:1px 5px;font-size:11px;border-radius:3px;font-weight:bold}
 .pin{background:#d32f2f;color:#fff;padding:1px 5px;font-size:11px;border-radius:3px;margin-right:4px}
@@ -79,7 +81,7 @@ input,select,textarea{border:1px solid #ccc;padding:4px 6px;font-size:12px;font-
   </div>
 
   <div class="marquee-box">
-    <marquee scrollamount="4">【系統公告】歡迎來到 QB之光 玩家交流站！點擊討論串標題即可進入閱讀與回覆；右側音樂盒可直接播放背景音樂！</marquee>
+    <marquee scrollamount="4">【系統公告】歡迎來到 QB之光 玩家交流站！點擊討論串標題即可進入閱讀與回覆；右側音樂盒點擊網頁任意處或播放鍵即可聆聽懷舊 BGM！</marquee>
   </div>
 
   <div class="main-layout">
@@ -132,11 +134,9 @@ input,select,textarea{border:1px solid #ccc;padding:4px 6px;font-size:12px;font-
         <div class="side-title">♪ 懷舊背景音樂盒 (BGM)</div>
         <div class="side-body">
           <div id="m-name" style="font-weight:bold;color:#880e4f;margin-bottom:5px;word-break:break-all">♪ 目前曲目：bgm.mp3</div>
-          <!-- 直接顯示 Chrome 原生音樂播放條 -->
-          <audio id="mp3" src="bgm.mp3" controls loop style="width:100%;height:32px;margin-bottom:6px"></audio>
-          <button class="btn" style="width:100%" onclick="document.getElementById('pick-mp3').click()">📂 點此直接載入音樂檔</button>
-          <input type="file" id="pick-mp3" accept="audio/*,.mp3,.m4a,.wav" style="display:none" onchange="pickSong(this)">
-          <div style="font-size:10px;color:#777;margin-top:5px">若上方時間軸顯示 0:00 無法播放，請直接按「📂 點此直接載入音樂檔」選擇你的 MP3 即可！</div>
+          <audio id="mp3" src="./bgm.mp3" controls autoplay loop preload="auto" style="width:100%;height:32px;margin-bottom:6px"></audio>
+          <button class="btn" style="width:100%" onclick="toggleBgm()">▶ 播放 / ❚❚ 暫停音樂</button>
+          <div style="font-size:10px;color:#777;margin-top:5px">💡 點擊網頁任意處或上方按鈕即可開啟懷舊 BGM！</div>
         </div>
       </div>
 
@@ -170,7 +170,221 @@ input,select,textarea{border:1px solid #ccc;padding:4px 6px;font-size:12px;font-
 </div>
 
 <script>
-const p1 = {id:1,pin:true,cat:"攻略心得",user:"契約使者QB",pwd:"1234",gp:88,mood:"熱血衝等中 🔥",date:"2026/12/16 07:30",title:"【置頂】QB之光 2016 懷舊80級版本｜衝等路線與火龍武懶人包！",body:"歡迎回到 2016 經典 Lv.80 版本！\n\n1. 衝等路線：Lv.1-35 魔奇至厄泰拉解轉職 → Lv.36-60 沛塔至哈梅爾 → Lv.61-80 桑德斯與拉諾斯組隊刷本。\n2. 畢業神裝：平民首選隱藏副本套裝（巨龍/赫尼爾）；頂尖推薦「佩爾奇薩斯（貪欲之姿）」火龍武器與冰裝，紅金龍翼超帥！\n3. 安全提醒：請使用獨立帳號密碼，勿與日常常用帳號相同。",views:2890,cmts:new Array()};
-p1.cmts.push({user:"末日武者BM",time:"2026/12/16 07:45",text:"昨晚剛把雷文練到80等，火龍武外觀真的太帥了！",rep:"恭喜滿等！晚上8點一起打佩爾奇薩斯！"});
-
-const p2 = {id:2,pin:false,cat:"攻略心得",user:"紅蓮業火",pwd:"",gp:34,mood:"抽冰歐洲人 ✨",date:"2026/12/15 22:15",title:"【心得】雷文（BM/RF）火龍武「佩爾奇薩斯」與弧光天使配裝分享",body:"實測雷文經典冰裝搭配：\n・武器首選佩爾奇薩斯（貪欲之姿）火龍武，雙攻極高且有火焰龍翼特效。\n・時裝推薦「弧光天使」搭配「皇家僕役」飾品，暴擊與速度輕鬆撐滿。",views:945,cmts:new Array()};
+const defaultPosts = [
+  {
+    id: 1,
+    pin: true,
+    cat: "攻略心得",
+    user: "契約使者QB",
+    pwd: "1234",
+    gp: 88,
+    mood: "熱血衝等中 🔥",
+    date: "2026/12/16 07:30",
+    title: "【置頂】QB之光 2016 懷舊80級版本｜衝等路線與火龍武懶人包！",
+    body: "歡迎回到 2016 經典 Lv.80 版本！\n\n1. 衝等路線：Lv.1-35 魔奇至厄泰拉解轉職 → Lv.36-60 沛塔至哈梅爾 → Lv.61-80 桑德斯與拉諾斯組隊刷本。\n2. 畢業神裝：平民首選隱藏副本套裝（巨龍/赫尼爾）；頂尖推薦「佩爾奇薩斯（貪欲之姿）」火龍武器與冰裝，紅金龍翼超帥！\n3. 安全提醒：請使用獨立帳號密碼，勿與日常常用帳號相同。",
+    views: 2890,
+    cmts: [
+      { user: "末日武者BM", time: "2026/12/16 07:45", text: "昨晚剛把雷文練到80等，火龍武外觀真的太帥了！", rep: "恭喜滿等！晚上8點一起打佩爾奇薩斯！" }
+    ]
+  },
+  {
+    id: 2,
+    pin: false,
+    cat: "攻略心得",
+    user: "紅蓮業火",
+    pwd: "",
+    gp: 34,
+    mood: "抽冰歐洲人 ✨",
+    date: "2026/12/15 22:15",
+    title: "【心得】雷文（BM/RF）火龍武「佩爾奇薩斯」與弧光天使配裝分享",
+body: "實測雷文經典冰裝搭配：\n・武器首選佩爾奇薩斯（貪欲之姿）火龍武，雙攻極高且有火焰龍翼特效。\n・時裝推薦「弧光天使」搭配「皇家僕役」飾品，暴擊與速度輕鬆撐滿。",
+views: 945,
+cmts: []
+},
+{
+id: 3,
+pin: false,
+cat: "組隊交易",
+user: "虛無公主",
+pwd: "",
+gp: 19,
+mood: "熱血衝等中 🔥",
+date: "2026/12/16 08:10",
+title: "【組隊】晚上 20:00 隱藏副本每日任務＆赫尼爾時空挑戰車隊缺2！",
+body: "目前隊伍：虛無愛莎、領主騎士。\n徵求兩位輸出或輔助職業一起刷每日隱藏與赫尼爾，歡迎在下方留言報名 ID！",
+views: 412,
+cmts: []
+},
+{
+id: 4,
+pin: false,
+cat: "公會招生",
+user: "千騎露希",
+pwd: "",
+gp: 27,
+mood: "掛機發呆中 💤",
+date: "2026/12/15 19:40",
+title: "【招生】休閒懷舊公會「星光聖殿」招收新血，新手老手都歡迎～",
+body: "公會技能已滿！平常晚上大家都在魔奇或沛塔掛機聊天，週末會帶團打副本，無戰力限制，直接留言即可邀請。",
+views: 530,
+cmts: []
+}
+];
+let posts = JSON.parse(localStorage.getItem('qb_forum_posts')) || JSON.parse(JSON.stringify(defaultPosts));
+let curCat = 'all';
+let curPostId = null;
+function saveData() {
+localStorage.setItem('qb_forum_posts', JSON.stringify(posts));
+}
+function nowStr() {
+const d = new Date();
+const pad = n => String(n).padStart(2, '0');
+return ${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())};
+}
+function setCat(cat, el) {
+curCat = cat;
+document.querySelectorAll('#tabs a').forEach(a => a.classList.remove('active'));
+if (el) el.classList.add('active');
+showList();
+}
+function toggleForm(force) {
+const f = document.getElementById('post-form');
+if (typeof force === 'boolean') {
+f.classList.toggle('open', force);
+} else {
+f.classList.toggle('open');
+}
+}
+function renderList() {
+const kw = document.getElementById('kw').value.trim().toLowerCase();
+const tbody = document.getElementById('tbody');
+let list = posts.filter(p => {
+const matchCat = curCat === 'all' || p.cat === curCat;
+const matchKw = !kw || p.title.toLowerCase().includes(kw) || p.user.toLowerCase().includes(kw);
+return matchCat && matchKw;
+});
+list.sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || b.id - a.id);
+if (list.length === 0) {
+tbody.innerHTML = '目前沒有符合條件的討論串喔！';
+return;
+}
+tbody.innerHTML = list.map(p => `
+${p.cat}
+${p.pin ? '置頂' : ''}${escapeHtml(p.user)}👍 \({p.gp}</span> / 💬 \){p.cmts.length}`).join('');
+}
+function showList() {
+curPostId = null;
+document.getElementById('list-view').style.display = 'block';
+document.getElementById('detail-view').style.display = 'none';
+document.getElementById('crumb').innerText = curCat === 'all' ? '玩家討論串看板' : curCat;
+renderList();
+}
+function openPost(id) {
+const p = posts.find(x => x.id === id);
+if (!p) return;
+curPostId = id;
+p.views++;
+saveData();
+document.getElementById('list-view').style.display = 'none';
+document.getElementById('detail-view').style.display = 'block';
+document.getElementById('crumb').innerText = p.title;
+const cmtsHtml = p.cmts.length === 0
+? '目前還沒有玩家留言，快來搶頭香吧！'
+: p.cmts.map((c, idx) => <div class="cmt-item"> <div class="cmt-meta"> <span>#${idx + 2}樓 【${escapeHtml(c.user)}】</span> <span>${c.time}</span> </div> <div>${escapeHtml(c.text)}</div> ${c.rep ?👑 樓主回覆：${escapeHtml(c.rep)}: ''} </div>).join('');
+document.getElementById('detail-content').innerHTML = <div class="article"> <div class="art-bar"> <span>#1樓 樓主：<strong>${escapeHtml(p.user)}</strong> ｜ 心情：${p.mood}</span> <span>發表於 ${p.date} ｜ 瀏覽：${p.views}</span> </div> <div class="art-head"> <div class="art-title">[${p.cat}] ${escapeHtml(p.title)}</div> <div style="display:flex;gap:6px"> <button class="btn-gp" onclick="giveGp(${p.id})">👍 推文 GP (${p.gp})</button> <button class="btn-sub" onclick="delPost(${p.id})">刪除</button> </div> </div> <div class="art-body">${escapeHtml(p.body)}</div> <div class="comments"> <div style="font-weight:bold;color:#880e4f;margin-bottom:8px">💬 玩家樓層回覆（共 ${p.cmts.length} 則）</div> ${cmtsHtml} <div style="margin-top:12px;border-top:1px solid #f8bbd0;padding-top:10px"> <div class="form-row"> <input type="text" id="c-user" placeholder="你的玩家暱稱" style="width:140px"> <input type="text" id="c-text" placeholder="輸入回覆內容..." style="flex:1"> <button class="btn" onclick="addCmt(${p.id})">送出回覆</button> </div> </div> </div> </div>;
+}
+function addPost() {
+const cat = document.getElementById('f-cat').value;
+const user = document.getElementById('f-user').value.trim() || '無名冒險者';
+const pwd = document.getElementById('f-pwd').value.trim();
+const mood = document.getElementById('f-mood').value;
+const title = document.getElementById('f-title').value.trim();
+const body = document.getElementById('f-body').value.trim();
+const pin = document.getElementById('f-pin').checked;
+if (!title || !body) {
+alert('請輸入標題與文章內容喔！');
+return;
+}
+posts.unshift({
+id: Date.now(),
+pin, cat, user, pwd, gp: 1, mood,
+date: nowStr(),
+title, body, views: 1, cmts: []
+});
+saveData();
+document.getElementById('f-title').value = '';
+document.getElementById('f-body').value = '';
+toggleForm(false);
+renderList();
+}
+function giveGp(id) {
+const p = posts.find(x => x.id === id);
+if (!p) return;
+p.gp++;
+saveData();
+openPost(id);
+}
+function addCmt(id) {
+const p = posts.find(x => x.id === id);
+if (!p) return;
+const user = document.getElementById('c-user').value.trim() || '路過玩家';
+const text = document.getElementById('c-text').value.trim();
+if (!text) {
+alert('請輸入回覆內容！');
+return;
+}
+p.cmts.push({ user, time: nowStr(), text });
+saveData();
+openPost(id);
+}
+function delPost(id) {
+const p = posts.find(x => x.id === id);
+if (!p) return;
+if (p.pwd) {
+const inputPwd = prompt('請輸入此篇文章的刪文密碼：');
+if (inputPwd !== p.pwd) {
+alert('密碼錯誤，無法刪除！');
+return;
+}
+} else if (!confirm('確定要刪除這篇討論串嗎？')) {
+return;
+}
+posts = posts.filter(x => x.id !== id);
+saveData();
+showList();
+}
+function resetAll() {
+if (!confirm('確定要重置回預設的討論串內容嗎？')) return;
+posts = JSON.parse(JSON.stringify(defaultPosts));
+saveData();
+showList();
+}
+function escapeHtml(str) {
+return String(str)
+.replace(/&/g, '&')
+.replace(/</g, '<')
+.replace(/>/g, '>')
+.replace(/"/g, '"');
+}
+// 背景音樂自動解鎖與播放控制
+window.addEventListener('DOMContentLoaded', () => {
+const bgm = document.getElementById('mp3');
+if (bgm) {
+bgm.volume = 0.6;
+bgm.play().catch(() => {
+document.addEventListener('click', () => {
+if (bgm.paused) bgm.play();
+}, { once: true });
+});
+}
+});
+function toggleBgm() {
+const bgm = document.getElementById('mp3');
+if (!bgm) return;
+if (bgm.paused) {
+bgm.play();
+} else {
+bgm.pause();
+}
+}
+renderList();
