@@ -215,7 +215,7 @@ function startForum() {
       list.appendChild(row);
     });
   }
-    let curSort = 'new';
+  let curSort = 'new';
   const sBar = document.getElementById('status-bar');
   const sortSel = el('select');
   sortSel.style.cssText = 'margin-left:auto;padding:2px 6px;font-size:11px;border-color:#e57373;color:#880e4f';
@@ -225,6 +225,7 @@ function startForum() {
   sortSel.add(new Option('💬 排序：最多回覆數', 'cmt'));
   sortSel.onchange = () => { curSort = sortSel.value; renderList(); };
   sBar.appendChild(sortSel);
+
   function renderList() {
     const tb = document.getElementById('tbody');
     tb.innerHTML = '';
@@ -271,6 +272,7 @@ function startForum() {
       tb.appendChild(tr);
     });
   }
+
   function openPost(id, isRefresh) {
     const idx = posts.findIndex(p => String(p.id) === String(id));
     if (idx < 0) return;
@@ -298,8 +300,30 @@ function startForum() {
     if (p.askState === 'solved') headLeft.appendChild(el('span', 'badge-solved', '已解決'));
     if (p.askState === 'ask') headLeft.appendChild(el('span', 'badge-ask', '求解中'));
     headLeft.appendChild(el('span', 'art-title', p.title));
-    const gpBtn = el('button', 'btn-gp', '👍 推 GP (' + (p.gp || 0) + ')');
-    gpBtn.onclick = () => { p.gp = (p.gp || 0) + 1; saveThread(p); };
+
+    if (!p.gpUsers) p.gpUsers = new Array();
+    const hasLiked = curUser && p.gpUsers.includes(curUser.user);
+    const gpLabel = hasLiked ? '✅ 已推 GP (' + (p.gp || 0) + ') [再按取消]' : '👍 推 GP (' + (p.gp || 0) + ')';
+    const gpBtn = el('button', 'btn-gp', gpLabel);
+    if (hasLiked) gpBtn.style.cssText = 'background:#e8f5e9;color:#2e7d32;border-color:#81c784';
+    gpBtn.onclick = () => {
+      if (!curUser) {
+        alert('請先登入冒險者角色身分，才能幫文章推 GP 喔！');
+        openLoginModal();
+        return;
+      }
+      if (!p.gpUsers) p.gpUsers = new Array();
+      const uIdx = p.gpUsers.indexOf(curUser.user);
+      if (uIdx >= 0) {
+        p.gpUsers.splice(uIdx, 1);
+        p.gp = Math.max(0, (p.gp || 1) - 1);
+      } else {
+        p.gpUsers.push(curUser.user);
+        p.gp = (p.gp || 0) + 1;
+      }
+      saveThread(p);
+    };
+
     head.append(headLeft, gpBtn);
     art.appendChild(head);
 
@@ -399,24 +423,25 @@ function startForum() {
       rBtn.onclick = () => {
         const t = rText.value.trim();
         if (!t) return alert('請輸入內容！');
-p.cmts.push({ user: curUser.user, job: curUser.job, titleTag: curUser.titleTag, time: nowStr(), text: t, rep: '' });
-saveThread(p);
-};
-formBox.append(who, rText, rBtn);
-} else {
-const tip = el('div', '', '🔒 請先登入冒險者角色後才能參與樓層回覆！ ');
-const loginLink = el('a', '', '點此立即登入 »');
-loginLink.style.fontWeight = 'bold';
-loginLink.onclick = openLoginModal;
-tip.appendChild(loginLink);
-formBox.appendChild(tip);
-}
-cmtsDiv.appendChild(formBox);
-art.appendChild(cmtsDiv);
-box.appendChild(art);
-}
-document.getElementById('logo-home').onclick = showList;
-document.getElementById('kw').oninput = renderList;
+        p.cmts.push({ user: curUser.user, job: curUser.job, titleTag: curUser.titleTag, time: nowStr(), text: t, rep: '' });
+        saveThread(p);
+      };
+      formBox.append(who, rText, rBtn);
+    } else {
+      const tip = el('div', '', '🔒 請先登入冒險者角色後才能參與樓層回覆！ ');
+      const loginLink = el('a', '', '點此立即登入 »');
+      loginLink.style.fontWeight = 'bold';
+      loginLink.onclick = openLoginModal;
+      tip.appendChild(loginLink);
+      formBox.appendChild(tip);
+    }
+    cmtsDiv.appendChild(formBox);
+    art.appendChild(cmtsDiv);
+    box.appendChild(art);
+  }
+
+  document.getElementById('logo-home').onclick = showList;
+  document.getElementById('kw').oninput = renderList;
 document.getElementById('btn-clear-kw').onclick = () => { document.getElementById('kw').value = ''; renderList(); };
 document.getElementById('btn-open-create').onclick = openCreate;
 document.getElementById('btn-open-create-2').onclick = openCreate;
@@ -457,7 +482,7 @@ const newId = String(Date.now());
 const np = {
 id: newId, pin: isAdmin() ? document.getElementById('f-pin').checked : false, cat: document.getElementById('f-cat').value,
 askState: document.getElementById('f-is-ask').checked ? 'ask' : 'none', bestCmt: '',
-user: curUser.user, job: curUser.job, titleTag: curUser.titleTag, gp: 1, date: nowStr(), title: title, body: body, views: 1, cmts: new Array()
+user: curUser.user, job: curUser.job, titleTag: curUser.titleTag, gp: 1, gpUsers: new Array(curUser.user), date: nowStr(), title: title, body: body, views: 1, cmts: new Array()
 };
 saveThread(np);
 document.getElementById('f-title').value = '';
