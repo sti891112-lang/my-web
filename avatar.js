@@ -302,7 +302,7 @@ closeA.textContent = "[✖]";
 closeA.style.color = "#fff";
 closeA.onclick = () => mask.remove();
 const hTitle = document.createElement("span");
-hTitle.textContent = "👗 巴哈風勇者衣櫃（2.5D 立體全身造型 11 部位）";
+hTitle.textContent = "👗 衣櫥 ";
 head.append(hTitle, closeA);
 const body = document.createElement("div");
 body.className = "modal-body";
