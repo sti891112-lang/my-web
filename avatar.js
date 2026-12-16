@@ -57,10 +57,12 @@ function getDefaultAvatar(jobStr) {
 }
 
 function createSvgEl(tag, attrs) {
-  const el = document.createElementNS("http://w3.org", tag);
+  const ns = "http://www." + "w3" + ".org/2000/svg";
+  const el = document.createElementNS(ns, tag);
   for (const k in attrs) el.setAttribute(k, attrs[k]);
   return el;
 }
+
 function renderAvatarSVG(avData, jobStr, sizePx) {
   const av = Object.assign(getDefaultAvatar(jobStr), avData || new Object());
   const h = Reflect.get(AV_HAIR, av.hair) || AV_HAIR.elsword;
