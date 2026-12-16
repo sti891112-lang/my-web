@@ -1,3 +1,5 @@
+const ADMIN_ID = "Tore";
+const ADMIN_SECRET = "29463229";
 var db = null;
 
 function bootApp() {
@@ -41,6 +43,10 @@ function startForum() {
   let curUser = JSON.parse(localStorage.getItem('qb_cur_user_cloud')) || null;
   let curCat = 'all', curSt = 'all', curOpenId = null;
 
+  function isAdmin() {
+    return curUser && curUser.user === ADMIN_ID && curUser.isAdmin === true;
+  }
+
   db.collection("threads").orderBy("id", "desc").onSnapshot((snap) => {
     if (snap.empty) {
       initData.forEach(item => db.collection("threads").doc(String(item.id)).set(item));
@@ -72,7 +78,13 @@ function startForum() {
   function renderAuthorBadge(user, job, titleTag) {
     const wrap = el('span');
     wrap.appendChild(el('span', '', getJobIcon(job) + ' ' + user));
-    if (titleTag) wrap.appendChild(el('span', 'title-tag', titleTag));
+    if (user === ADMIN_ID) {
+      const adm = el('span', 'title-tag', '🛡️ 網站管理員');
+      adm.style.cssText = 'background:#c62828;color:#fff;border-color:#8e0000;font-weight:bold';
+      wrap.appendChild(adm);
+    } else if (titleTag) {
+      wrap.appendChild(el('span', 'title-tag', titleTag));
+    }
     return wrap;
   }
 
@@ -82,14 +94,15 @@ function startForum() {
     topArea.innerHTML = '';
     sideBox.innerHTML = '';
     if (curUser) {
-      topArea.appendChild(el('span', 'user-badge', curUser.job + ' ｜ ' + curUser.user));
+      const rolePrefix = isAdmin() ? '🛡️ [管理員] ' : '';
+      topArea.appendChild(el('span', 'user-badge', rolePrefix + curUser.job + ' ｜ ' + curUser.user));
       if (curUser.titleTag) topArea.appendChild(el('span', 'title-tag', curUser.titleTag));
       const outBtn = el('button', 'btn-sub', '登出');
       outBtn.style.marginLeft = '6px';
       outBtn.onclick = () => { curUser = null; saveAuth(); updateAuthUI(); showList(); };
       topArea.appendChild(outBtn);
 
-      sideBox.appendChild(el('p', '', '狀態：🟢 雲端連線中'));
+      sideBox.appendChild(el('p', '', isAdmin() ? '權限：🛡️ 最高管理員模式' : '狀態：🟢 雲端連線中'));
       sideBox.appendChild(el('p', '', '角色：' + curUser.user));
       sideBox.appendChild(el('p', '', '職業：' + curUser.job));
       if (curUser.titleTag) sideBox.appendChild(el('p', '', '稱號：【' + curUser.titleTag + '】'));
@@ -131,13 +144,24 @@ function startForum() {
     const j = document.getElementById('auth-job').value;
     const t = document.getElementById('auth-title').value.trim();
     if (!u || !p) return alert('請輸入「角色暱稱」與「專屬登入密碼」喔！');
+
+    if (u === ADMIN_ID) {
+      if (p !== ADMIN_SECRET) return alert('⚠️ 這是站長管理員專屬保留帳號，密碼錯誤！');
+      curUser = { user: u, pwd: p, job: j, titleTag: t || 'QB之光站長', isAdmin: true };
+      saveAuth();
+      closeLoginModal();
+      updateAuthUI();
+      alert('🛡️ 歡迎回來，站長管理員！已解鎖全站刪文、刪留言與置頂特權。');
+      return;
+    }
+
     const docRef = db.collection("users").doc(u);
     const docSnap = await docRef.get();
     if (docSnap.exists) {
       const data = docSnap.data();
       if (data.pwd !== p) return alert('此角色 ID 已被其他玩家註冊，且密碼不符！');
     }
-    const acc = { user: u, pwd: p, job: j, titleTag: t };
+    const acc = { user: u, pwd: p, job: j, titleTag: t, isAdmin: false };
     await docRef.set(acc);
     curUser = acc;
     saveAuth();
@@ -276,14 +300,26 @@ function startForum() {
     }
 
     const isOwner = curUser && curUser.user === p.user;
+    const canManagePost = isOwner || isAdmin();
     const foot = el('div');
     foot.style.cssText = 'padding:5px 12px;background:#fafafa;border-top:1px solid #eee;display:flex;justify-content:space-between;font-size:11px';
     foot.appendChild(el('span', '', '人氣 (' + p.views + ')'));
-    if (isOwner) {
-      const delA = el('a', '', '(刪除我的文章)');
-      delA.onclick = () => { if (confirm('確定從雲端永久刪除此討論串？')) { db.collection("threads").doc(String(p.id)).delete(); showList(); } };
-      foot.appendChild(delA);
+
+    const rightTools = el('span');
+    if (isAdmin()) {
+      const pinA = el('a', '', p.pin ? '(📌取消置頂) ' : '(📌設為置頂) ');
+      pinA.style.cssText = 'color:#e65100;font-weight:bold;margin-right:6px';
+      pinA.onclick = () => { p.pin = !p.pin; saveThread(p); };
+      rightTools.appendChild(pinA);
     }
+    if (canManagePost) {
+      const delLabel = isAdmin() && !isOwner ? '(🛡️管理員強制刪文)' : '(刪除我的文章)';
+      const delA = el('a', '', delLabel);
+      delA.style.fontWeight = 'bold';
+      delA.onclick = () => { if (confirm('確定從雲端永久刪除此討論串？')) { db.collection("threads").doc(String(p.id)).delete(); showList(); } };
+      rightTools.appendChild(delA);
+    }
+    foot.appendChild(rightTools);
     art.appendChild(foot);
 
     const cmtsDiv = el('div', 'comments');
@@ -304,7 +340,7 @@ function startForum() {
         leftMeta.appendChild(renderAuthorBadge(c.user, c.job, c.titleTag));
         leftMeta.appendChild(el('span', '', ' (' + c.time + ')'));
         const acts = el('span');
-        if (isOwner && (p.askState === 'ask' || p.askState === 'solved')) {
+        if (canManagePost && (p.askState === 'ask' || p.askState === 'solved')) {
           const bBtn = el('a', '', '(★設為最佳解) ');
           bBtn.style.color = '#2e7d32';
           bBtn.onclick = () => { p.askState = 'solved'; p.bestCmt = c.user + '：' + c.text; saveThread(p); };
@@ -313,8 +349,9 @@ function startForum() {
         const qBtn = el('a', '', '(引用) ');
         qBtn.onclick = () => { const rb = document.getElementById('r-text'); if (rb) { rb.value += 'Re #' + (i + 1) + '樓 @' + c.user + '：\n'; rb.focus(); } };
         acts.appendChild(qBtn);
-        if (curUser && curUser.user === c.user) {
-          const dBtn = el('a', '', '(刪除)');
+        if ((curUser && curUser.user === c.user) || isAdmin()) {
+          const dLabel = isAdmin() && (!curUser || curUser.user !== c.user) ? '(🛡️刪留言)' : '(刪除)';
+          const dBtn = el('a', '', dLabel);
           dBtn.onclick = () => { if (confirm('刪除此留言？')) { p.cmts.splice(i, 1); saveThread(p); } };
           acts.appendChild(dBtn);
         }
@@ -325,12 +362,12 @@ function startForum() {
         item.appendChild(txt);
         if (c.rep) {
           item.appendChild(el('div', 'owner-rep', '★ 樓主回覆：' + c.rep));
-        } else if (isOwner) {
+        } else if (canManagePost) {
           const rWrap = el('div');
           rWrap.style.textAlign = 'right';
-          const rLink = el('a', '', '(樓主回覆)');
+          const rLink = el('a', '', '(樓主/管理員回覆)');
           rLink.style.cssText = 'font-size:11px;color:#888';
-          rLink.onclick = () => { const r = prompt('輸入樓主回覆：'); if (r !== null) { c.rep = r; saveThread(p); } };
+          rLink.onclick = () => { const r = prompt('輸入回覆內容：'); if (r !== null) { c.rep = r; saveThread(p); } };
           rWrap.appendChild(rLink);
           item.appendChild(rWrap);
         }
@@ -348,25 +385,24 @@ function startForum() {
       rBtn.onclick = () => {
         const t = rText.value.trim();
         if (!t) return alert('請輸入內容！');
-        p.cmts.push({ user: curUser.user, job: curUser.job, titleTag: curUser.titleTag, time: nowStr(), text: t, rep: '' });
-        saveThread(p);
-      };
-      formBox.append(who, rText, rBtn);
-    } else {
-      const tip = el('div', '', '🔒 請先登入冒險者角色後才能參與樓層回覆！ ');
-      const loginLink = el('a', '', '點此立即登入 »');
-      loginLink.style.fontWeight = 'bold';
-      loginLink.onclick = openLoginModal;
-      tip.appendChild(loginLink);
-      formBox.appendChild(tip);
-    }
-    cmtsDiv.appendChild(formBox);
-    art.appendChild(cmtsDiv);
-    box.appendChild(art);
-  }
-
-  document.getElementById('logo-home').onclick = showList;
-  document.getElementById('kw').oninput = renderList;
+p.cmts.push({ user: curUser.user, job: curUser.job, titleTag: curUser.titleTag, time: nowStr(), text: t, rep: '' });
+saveThread(p);
+};
+formBox.append(who, rText, rBtn);
+} else {
+const tip = el('div', '', '🔒 請先登入冒險者角色後才能參與樓層回覆！ ');
+const loginLink = el('a', '', '點此立即登入 »');
+loginLink.style.fontWeight = 'bold';
+loginLink.onclick = openLoginModal;
+tip.appendChild(loginLink);
+formBox.appendChild(tip);
+}
+cmtsDiv.appendChild(formBox);
+art.appendChild(cmtsDiv);
+box.appendChild(art);
+}
+document.getElementById('logo-home').onclick = showList;
+document.getElementById('kw').oninput = renderList;
 document.getElementById('btn-clear-kw').onclick = () => { document.getElementById('kw').value = ''; renderList(); };
 document.getElementById('btn-open-create').onclick = openCreate;
 document.getElementById('btn-open-create-2').onclick = openCreate;
@@ -376,7 +412,8 @@ document.getElementById('btn-back-2').onclick = showList;
 document.getElementById('btn-cancel-create').onclick = showList;
 document.getElementById('f-title').oninput = checkSimilar;
 document.getElementById('side-reset').onclick = () => {
-if (confirm('將預設討論串重新同步至雲端？')) {
+if (!isAdmin()) return alert('⚠️ 只有管理員才能執行重置預設討論串喔！');
+if (confirm('確定將預設討論串重新同步至雲端？')) {
 initData.forEach(item => db.collection("threads").doc(String(item.id)).set(item));
 showList();
 }
@@ -404,7 +441,7 @@ const body = document.getElementById('f-body').value.trim();
 if (!title || !body) return alert('請輸入標題與內容！');
 const newId = String(Date.now());
 const np = {
-id: newId, pin: document.getElementById('f-pin').checked, cat: document.getElementById('f-cat').value,
+id: newId, pin: isAdmin() ? document.getElementById('f-pin').checked : false, cat: document.getElementById('f-cat').value,
 askState: document.getElementById('f-is-ask').checked ? 'ask' : 'none', bestCmt: '',
 user: curUser.user, job: curUser.job, titleTag: curUser.titleTag, gp: 1, date: nowStr(), title: title, body: body, views: 1, cmts: new Array()
 };
