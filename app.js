@@ -215,12 +215,27 @@ function startForum() {
       list.appendChild(row);
     });
   }
-
+    let curSort = 'new';
+  const sBar = document.getElementById('status-bar');
+  const sortSel = el('select');
+  sortSel.style.cssText = 'margin-left:auto;padding:2px 6px;font-size:11px;border-color:#e57373;color:#880e4f';
+  sortSel.add(new Option('🕒 排序：最新到最舊', 'new'));
+  sortSel.add(new Option('🕰️ 排序：最舊到最新', 'old'));
+  sortSel.add(new Option('👍 排序：最多 GP 推文', 'gp'));
+  sortSel.add(new Option('💬 排序：最多回覆數', 'cmt'));
+  sortSel.onchange = () => { curSort = sortSel.value; renderList(); };
+  sBar.appendChild(sortSel);
   function renderList() {
     const tb = document.getElementById('tbody');
     tb.innerHTML = '';
     const kw = document.getElementById('kw').value.trim().toLowerCase();
-    const list = posts.slice().sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0)).filter(p =>
+    const list = posts.slice().sort((a, b) => {
+      if ((b.pin ? 1 : 0) !== (a.pin ? 1 : 0)) return (b.pin ? 1 : 0) - (a.pin ? 1 : 0);
+      if (curSort === 'old') return Number(a.id) - Number(b.id);
+      if (curSort === 'gp') return (b.gp || 0) - (a.gp || 0);
+      if (curSort === 'cmt') return b.cmts.length - a.cmts.length;
+      return Number(b.id) - Number(a.id);
+    }).filter(p =>
       (curCat === 'all' || p.cat === curCat) &&
       (curSt === 'all' || p.askState === curSt) &&
       (!kw || p.title.toLowerCase().includes(kw) || p.user.toLowerCase().includes(kw) || (p.titleTag && p.titleTag.toLowerCase().includes(kw)))
@@ -256,7 +271,6 @@ function startForum() {
       tb.appendChild(tr);
     });
   }
-
   function openPost(id, isRefresh) {
     const idx = posts.findIndex(p => String(p.id) === String(id));
     if (idx < 0) return;
