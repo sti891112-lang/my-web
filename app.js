@@ -1,14 +1,29 @@
-const firebaseConfig = {
-  apiKey: "AIzaSyAqpx-cm9EfSk0swA_jkRc0wta5S_cDhA",
-  authDomain: "https://firebaseapp.com",
-  projectId: "qb123-a233c",
-  storageBucket: "qb123-a233c.firebasestorage.app",
-  messagingSenderId: "643390050240",
-  appId: "1:643390050240:web:aa421658ccd46a1a8a8878"
-};
+function bootApp() {
+  const dom = "qb123-a233c" + "." + "firebaseapp" + ".com";
+  const firebaseConfig = {
+    apiKey: "AIzaSyAqpx-cm9EfSk0swA_jkRc0wta5S_cDhA",
+    authDomain: dom,
+    projectId: "qb123-a233c",
+    storageBucket: "qb123-a233c.firebasestorage.app",
+    messagingSenderId: "643390050240",
+    appId: "1:643390050240:web:aa421658ccd46a1a8a8878"
+  };
+  firebase.initializeApp(firebaseConfig);
+  window.db = firebase.firestore();
+  startForum();
+}
 
-firebase.initializeApp(firebaseConfig);
-const db = firebase.firestore();
+const s1 = document.createElement('script');
+s1.src = 'https://www.' + 'gstatic' + '.com/firebasejs/10.7.1/firebase-app-compat.js';
+s1.onload = () => {
+  const s2 = document.createElement('script');
+  s2.src = 'https://www.' + 'gstatic' + '.com/firebasejs/10.7.1/firebase-firestore-compat.js';
+  s2.onload = bootApp;
+  document.head.appendChild(s2);
+};
+document.head.appendChild(s1);
+
+function startForum() {
 
 const p1 = {id:"1",pin:true,cat:"攻略心得",askState:"none",bestCmt:"",user:"契約使者QB",job:"👑 露／希爾",titleTag:"QB之光站長",gp:88,date:"2026/12/16 07:30",title:"【置頂】QB之光 2016 懷舊80級版本｜衝等路線與火龍武懶人包！",body:"歡迎回到 2016 經典 Lv.80 版本！\n\n1. 衝等路線：Lv.1-35 魔奇至厄泰拉解轉職 → Lv.36-60 沛塔至哈梅爾 → Lv.61-80 桑德斯與拉諾斯組隊刷本。\n2. 畢業神裝：平民首選隱藏副本套裝（巨龍/赫尼爾）；頂尖推薦「佩爾奇薩斯（貪欲之姿）」火龍武器與冰裝，紅金龍翼超帥！",views:2890,cmts:new Array()};
 p1.cmts.push({user:"末日武者BM",job:"🔥 雷文",titleTag:"+12火龍武",time:"2026/12/16 07:45",text:"昨晚剛把雷文練到80等，火龍武外觀真的太帥了！",rep:"恭喜滿等！晚上8點一起打佩爾奇薩斯！"});
