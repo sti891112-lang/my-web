@@ -87,12 +87,11 @@ input,select,textarea{border:1px solid #ccc;padding:5px 7px;font-size:12px;font-
   </div>
 
   <div class="marquee-box">
-    <marquee scrollamount="4">【系統公告】發問前請善用搜尋或標題自動比對功能，看看是否已有其他玩家問過相同問題喔！獲得解答後可點選「設為最佳解答」！</marquee>
+    <marquee scrollamount="4">【系統公告】發問前請善用搜尋或標題自動比對功能，看看是否已有其他玩家問過相同問題喔！獲得解答後可點選「設為最佳解」！</marquee>
   </div>
 
   <div class="main-layout">
     <div class="content-col">
-      <!-- 1. 討論串看板 -->
       <div id="list-view">
         <div class="toolbar">
           <div style="display:flex;gap:4px;flex:1">
@@ -114,7 +113,6 @@ input,select,textarea{border:1px solid #ccc;padding:5px 7px;font-size:12px;font-
         </table>
       </div>
 
-      <!-- 2. 獨立開串發問頁面 -->
       <div id="create-view" class="create-page">
         <div style="display:flex;justify-content:space-between;border-bottom:2px dashed #ef9a9a;padding-bottom:6px;margin-bottom:10px">
           <strong style="font-size:15px;color:#b71c1c">📝 開啟新討論串 / 提出問題</strong>
@@ -145,7 +143,6 @@ input,select,textarea{border:1px solid #ccc;padding:5px 7px;font-size:12px;font-
         </div>
       </div>
 
-      <!-- 3. 單篇討論串內文 -->
       <div id="detail-view" class="detail-box">
         <div class="toolbar">
           <a onclick="showList()"><strong>« 返回討論串列表</strong></a>
@@ -155,7 +152,6 @@ input,select,textarea{border:1px solid #ccc;padding:5px 7px;font-size:12px;font-
       </div>
     </div>
 
-    <!-- 右側邊欄與音樂盒 -->
     <div class="sidebar-col">
       <div class="side-block">
         <div class="side-title">♪ 懷舊背景音樂盒 (多首輪播)</div>
@@ -166,149 +162,4 @@ input,select,textarea{border:1px solid #ccc;padding:5px 7px;font-size:12px;font-
             <button class="btn-sub" style="flex:1" onclick="changeSong(-1)">⏮ 上一首</button>
             <button class="btn-sub" style="flex:1" onclick="changeSong(1)">⏭ 下一首</button>
           </div>
-📂 載入本機音樂檔
-
-
-★ 站長名片 & 版本資訊
-站長：契約使者 QB
-版本：2016 經典 Lv.80 上限
-角色：艾索德 ～ 露／希爾
-» 開啟新討論串提問
-» 重置預設經典討論串
-👣 誰來我家 (近期訪客)
-
-
-⚔️
-末日雷文
-🔮
-虛無愛莎
-🦊
-帝天艾拉
-🔫
-狂噬Add
-👑
-千騎露希
-🛡️
-領主騎士
-
-
-
-
-
-Copyright © 2026 QB之光懷舊玩家討論區 ｜ 致敬經典無名小站與巴哈姆特討論風
-const p1 = {id:1,pin:true,cat:"攻略心得",askState:"none",bestCmt:"",user:"契約使者QB",pwd:"1234",gp:88,date:"2026/12/16 07:30",title:"【置頂】QB之光 2016 懷舊80級版本｜衝等路線與火龍武懶人包！",body:"歡迎回到 2016 經典 Lv.80 版本！\n\n1. 衝等路線：Lv.1-35 魔奇至厄泰拉解轉職 → Lv.36-60 沛塔至哈梅爾 → Lv.61-80 桑德斯與拉諾斯組隊刷本。\n2. 畢業神裝：平民首選隱藏副本套裝（巨龍/赫尼爾）；頂尖推薦「佩爾奇薩斯（貪欲之姿）」火龍武器與冰裝，紅金龍翼超帥！",views:2890,cmts:new Array()};
-p1.cmts.push({user:"末日武者BM",time:"2026/12/16 07:45",text:"昨晚剛把雷文練到80等，火龍武外觀真的太帥了！",rep:"恭喜滿等！晚上8點一起打佩爾奇薩斯！"});
-const p2 = {id:2,pin:false,cat:"問題求助",askState:"solved",bestCmt:"紅蓮業火：推薦先做隱藏副本套裝（巨龍或赫尼爾）強化到+8過渡，存夠材料再直接換佩爾奇薩斯火龍武，CP值最高！",user:"新手小劍士",pwd:"",gp:25,date:"2026/12/15 22:15",title:"請問剛滿 80 等雷文，隱藏副本套裝跟火龍武要先做哪一套？",body:"剛練滿 80 等資源還不多，想請問各位老手大大，應該先做隱藏套裝還是直接拚佩爾奇薩斯火龍武？",views:640,cmts:new Array()};
-p2.cmts.push({user:"紅蓮業火",time:"2026/12/15 22:30",text:"推薦先做隱藏副本套裝（巨龍或赫尼爾）強化到+8過渡，存夠材料再直接換佩爾奇薩斯火龍武，CP值最高！",rep:""});
-const p3 = {id:3,pin:false,cat:"問題求助",askState:"ask",bestCmt:"",user:"愛莎萌新",pwd:"",gp:12,date:"2026/12/16 08:10",title:"元素導師 80 等刷圖技能欄位要怎麼配置比較順？",body:"剛轉職成元素導師，想問大家刷拉諾斯跟隱藏副本時，超越欄位跟一般技能都帶哪幾招清怪最快？",views:185,cmts:new Array()};
-const p4 = {id:4,pin:false,cat:"組隊交易",askState:"none",bestCmt:"",user:"艾拉小狐狸",pwd:"",gp:19,date:"2026/12/15 19:40",title:"【組隊】每晚 8 點隱藏副本＋赫尼爾時空固定團！缺 1 控場或輸出",body:"目前有帝天、千騎統帥、狂噬者，徵求 1 位夥伴每晚 20:00 一起刷隱藏副本每日任務，意者在下方留言 ID！",views:612,cmts:new Array()};
-const initData = new Array(p1, p2, p3, p4);
-let posts = JSON.parse(localStorage.getItem('qb_baha_v2')) || initData;
-let curCat = 'all', curSt = 'all';
-function save(){ localStorage.setItem('qb_baha_v2', JSON.stringify(posts)); }
-function resetAll(){ if(confirm('重置回預設討論串？')){ posts=JSON.parse(JSON.stringify(initData)); save(); showList(); } }
-function esc(s){ return String(s).replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>'); }
-function nowStr(){ const d=new Date(); return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
-function showList(){
-document.getElementById('list-view').style.display='block';
-document.getElementById('create-view').style.display='none';
-document.getElementById('detail-view').style.display='none';
-document.getElementById('crumb').textContent = curCat==='all'?'玩家討論串看板':curCat;
-renderList();
-}
-function openCreate(){
-document.getElementById('list-view').style.display='none';
-document.getElementById('detail-view').style.display='none';
-document.getElementById('create-view').style.display='block';
-document.getElementById('crumb').textContent='發表新討論串 / 提問';
-document.getElementById('sim-box').style.display='none';
-}
-function setCat(c,el){ curCat=c; document.querySelectorAll('#tabs a').forEach(a=>a.classList.remove('active')); el.classList.add('active'); showList(); }
-function setStatus(s,el){ curSt=s; document.querySelectorAll('.status-pill').forEach(p=>p.classList.remove('active')); el.classList.add('active'); renderList(); }
-function checkSimilar(){
-const v = document.getElementById('f-title').value.trim().toLowerCase();
-const box = document.getElementById('sim-box'), list = document.getElementById('sim-list');
-if(v.length < 2){ box.style.display='none'; return; }
-const m = posts.filter(p=>p.title.toLowerCase().includes(v)||p.body.toLowerCase().includes(v)).slice(0,4);
-if(!m.length){ box.style.display='none'; return; }
-box.style.display='block';
-list.innerHTML = m.map(x=>''+(x.askState==='solved'?'已解決':(x.askState==='ask'?'求解中':''))+''+esc(x.title)+' ('+x.cmts.length+'則回覆)').join('');
-}
-function renderList(){
-const tb = document.getElementById('tbody');
-const kw = document.getElementById('kw').value.trim().toLowerCase();
-const list = posts.slice().sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)).filter(p=>(curCat==='all'||p.cat===curCat)&&(curSt==='all'||p.askState===curSt)&&(!kw||p.title.toLowerCase().includes(kw)||p.user.toLowerCase().includes(kw)||p.body.toLowerCase().includes(kw)));
-tb.innerHTML = list.length ? list.map(p=>''+p.cat+''+(p.pin?'置頂':'')+(p.askState==='solved'?'已解決':(p.askState==='ask'?'求解中':''))+''+esc(p.title)+' ['+p.cmts.length+']'+esc(p.user)+'👍'+(p.gp||0)+' / 💬'+p.cmts.length+'').join('') : '找不到討論串，點擊右上角「發表新討論串」來發問吧！';
-}
-function openPost(id){
-const idx = posts.findIndex(p=>p.id===id);
-if(idx<0) return;
-posts[idx].views++; save();
-const p = posts[idx];
-document.getElementById('list-view').style.display='none';
-document.getElementById('create-view').style.display='none';
-document.getElementById('detail-view').style.display='block';
-document.getElementById('crumb').textContent = p.title;
-const askTag = p.askState==='solved'?'已解決':(p.askState==='ask'?'求解中':'');
-const bestHtml = p.bestCmt ? '🏆 樓主採納的最佳解答：'+esc(p.bestCmt)+'' : '';
-const cmtsHtml = p.cmts.map((c,i)=>{
-const bestBtn = (p.askState==='ask'||p.askState==='solved') ? '[★設為最佳解] ' : '';
-return '#'+(i+1)+'樓 '+esc(c.user)+' ('+c.time+')'+bestBtn+'[引用] [刪除]'+esc(c.text)+''+(c.rep?'★ 樓主回覆：'+esc(c.rep)+'':'[樓主回覆]')+'';
-}).join('');
-document.getElementById('detail-content').innerHTML = '📅 '+p.date+'樓主：'+esc(p.user)+''+p.cat+' '+askTag+''+esc(p.title)+'👍 推 GP ('+(p.gp||0)+')'+esc(p.body)+''+bestHtml+'人氣 ('+p.views+')[刪除文章]💬 樓層解答與討論 ('+p.cmts.length+')'+(cmtsHtml||'尚無回覆，快來幫樓主解答！')+'送出回覆 ★';
-}
-function addPost(){
-const title=document.getElementById('f-title').value.trim(), body=document.getElementById('f-body').value.trim();
-if(!title||!body) return alert('請輸入標題與內容！');
-const np={id:Date.now(),pin:document.getElementById('f-pin').checked,cat:document.getElementById('f-cat').value,askState:document.getElementById('f-is-ask').checked?'ask':'none',bestCmt:'',user:document.getElementById('f-user').value.trim()||'匿名冒險者',pwd:document.getElementById('f-pwd').value.trim(),gp:1,date:nowStr(),title,body,views:1,cmts:new Array()};
-posts.unshift(np); save();
-document.getElementById('f-title').value=''; document.getElementById('f-body').value=''; document.getElementById('f-pwd').value='';
-openPost(np.id);
-}
-function setBest(pid,idx){
-const p=posts.find(x=>x.id===pid);
-if(p.pwd){ const pw=prompt('請輸入樓主文章密碼：'); if(pw!==p.pwd) return alert('密碼錯誤！'); }
-p.askState='solved'; p.bestCmt=p.cmts[idx].user+'：'+p.cmts[idx].text; save(); openPost(pid);
-}
-function giveGP(id){ const p=posts.find(x=>x.id===id); p.gp=(p.gp||0)+1; save(); openPost(id); }
-function quoteFloor(n,u){ const b=document.getElementById('r-text'); b.value+='Re #'+n+'樓 @'+u+'：\n'; b.focus(); }
-function addCmt(id){
-const t=document.getElementById('r-text').value.trim();
-if(!t) return alert('請輸入內容！');
-posts.find(x=>x.id===id).cmts.push({user:document.getElementById('r-user').value.trim()||'路過玩家',time:nowStr(),text:t,rep:''});
-save(); openPost(id);
-}
-function repCmt(id,i){ const r=prompt('輸入樓主回覆：'); if(r!==null){ posts.find(x=>x.id===id).cmts[i].rep=r; save(); openPost(id); } }
-function delPost(id){
-const p=posts.find(x=>x.id===id);
-if(p.pwd){ const pw=prompt('請輸入刪文密碼：'); if(pw!==p.pwd) return alert('密碼錯誤！'); }
-else if(!confirm('確定刪除此討論串？')) return;
-posts=posts.filter(x=>x.id!==id); save(); showList();
-}
-function delCmt(id,i){ if(confirm('刪除此留言？')){ posts.find(x=>x.id===id).cmts.splice(i,1); save(); openPost(id); } }
-// 多首背景音樂輪播
-const totalSongs = 5;
-let songIdx = 1, customFiles = new Array();
-const audioEl = document.getElementById('mp3');
-audioEl.addEventListener('ended', function(){ changeSong(1); });
-function changeSong(step){
-if(customFiles.length>0){
-songIdx=(songIdx+step+customFiles.length)%customFiles.length;
-audioEl.src=URL.createObjectURL(customFiles[songIdx]);
-document.getElementById('m-name').textContent='♪ '+customFiles[songIdx].name;
-} else {
-songIdx+=step; if(songIdx>totalSongs) songIdx=1; if(songIdx<1) songIdx=totalSongs;
-audioEl.src='bgm'+songIdx+'.mp3';
-document.getElementById('m-name').textContent='♪ 第 '+songIdx+' 首 (bgm'+songIdx+'.mp3)';
-}
-audioEl.play();
-}
-function pickMultiSongs(el){
-if(el.files&&el.files.length>0){
-customFiles=Array.from(el.files); songIdx=0;
-audioEl.src=URL.createObjectURL(customFiles[0]);
-document.getElementById('m-name').textContent='♪ '+customFiles[0].name;
-audioEl.play();
-}
-}
-renderList();
+          <button class="btn" style="width:100%" onclick="document.getElementById('pick-mp3').click()">📂 載入本機音樂檔</button>
