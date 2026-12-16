@@ -47,18 +47,14 @@ function startForum() {
     return curUser && curUser.user === ADMIN_ID && curUser.isAdmin === true;
   }
 
-  db.collection("threads").orderBy("id", "desc").onSnapshot((snap) => {
-    if (snap.empty) {
-      initData.forEach(item => db.collection("threads").doc(String(item.id)).set(item));
-    } else {
-      const arr = new Array();
-      snap.forEach(doc => arr.push(doc.data()));
-      posts = arr;
-      if (curOpenId) {
-        openPost(curOpenId, true);
-      } else if (document.getElementById('list-view').style.display !== 'none') {
-        renderList();
-      }
+    db.collection("threads").orderBy("id", "desc").onSnapshot((snap) => {
+    const arr = new Array();
+    snap.forEach(doc => arr.push(doc.data()));
+    posts = arr;
+    if (curOpenId) {
+      openPost(curOpenId, true);
+    } else if (document.getElementById('list-view').style.display !== 'none') {
+      renderList();
     }
   });
 
