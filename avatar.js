@@ -1,36 +1,64 @@
 const CHAR_ARTWORKS = {
-  elsword_lk: { name: "⚔️ 艾索德 - 領主騎士 (Lord Knight)", file: "char_elsword_lk.png", bg: "#ffebee", border: "#c62828" },
-  elsword_rs: { name: "🔥 艾索德 - 符文殺手 (Rune Slayer)", file: "char_elsword_rs.png", bg: "#fff3e0", border: "#e65100" },
-  aisha_em:   { name: "❄️ 愛莎 - 元素導師 (Elemental Master)", file: "char_aisha_em.png", bg: "#e3f2fd", border: "#1565c0" },
-  aisha_vp:   { name: "🔮 愛莎 - 虛無公主 (Void Princess)", file: "char_aisha_vp.png", bg: "#f3e5f5", border: "#6a1b9a" },
-  rena_ws:    { name: "🍃 蕾娜 - 風行者 (Wind Sneaker)", file: "char_rena_ws.png", bg: "#e8f5e9", border: "#2e7d32" },
-  rena_ga:    { name: "🏹 蕾娜 - 守護者 (Grand Archer)", file: "char_rena_ga.png", bg: "#f1f8e9", border: "#558b2f" },
-  raven_bm:   { name: "🗡️ 雷文 - 末日武者 (Blade Master)", file: "char_raven_bm.png", bg: "#eceff1", border: "#37474f" },
-  raven_rf:   { name: "💥 雷文 - 狂鋒武者 (Reckless Fist)", file: "char_raven_rf.png", bg: "#fbe9e7", border: "#bf360c" },
-  eve_cn:     { name: "⚙️ 伊芙 - 復仇女神 (Code: Nemesis)", file: "char_eve_cn.png", bg: "#fce4ec", border: "#ad1457" },
-  eve_ce:     { name: "👑 伊芙 - 創造女帝 (Code: Empress)", file: "char_eve_ce.png", bg: "#ede7f6", border: "#4527a0" },
-  chung_ip:   { name: "🛡️ 澄 - 鐵衛聖騎士 (Iron Paladin)", file: "char_chung_ip.png", bg: "#e0f7fa", border: "#00838f" },
-  chung_dc:   { name: "🔫 澄 - 死亡追擊者 (Deadly Chaser)", file: "char_chung_dc.png", bg: "#e8eaf6", border: "#283593" },
-  ara_sd:     { name: "🦊 艾拉 - 帝天 (Sakra Devanam)", file: "char_ara_sd.png", bg: "#fff8e1", border: "#ff8f00" },
-  ara_yr:     { name: "👻 艾拉 - 冥王 (Yama Raja)", file: "char_ara_yr.png", bg: "#f3e5f5", border: "#4a148c" },
-  elesis_gm:  { name: "🚩 愛利西斯 - 帝國劍士 (Grand Master)", file: "char_elesis_gm.png", bg: "#ffebee", border: "#b71c1c" },
-  elesis_bh:  { name: "🔥 愛利西斯 - 熾焰之心 (Blazing Heart)", file: "char_elesis_bh.png", bg: "#fff3e0", border: "#d84315" },
-  elesis_ca:  { name: "🩸 愛利西斯 - 緋紅復仇者 (Crimson Avenger)", file: "char_elesis_ca.png", bg: "#fce4ec", border: "#880e4f" },
-  add_lp:     { name: "⚡ Add - 狂噬者 (Lunatic Psyker)", file: "char_add_lp.png", bg: "#ede7f6", border: "#512da8" },
-  add_mm:     { name: "🤖 Add - 瘋狂靈能者 (Mastermind)", file: "char_add_mm.png", bg: "#e0f2f1", border: "#00695c" },
-  luciel_ch:  { name: "👑 露／希爾 - 千騎統帥 (Chiliarch)", file: "char_luciel_ch.png", bg: "#e1f5fe", border: "#0277bd" },
-  luciel_dl:  { name: "🦇 露／希爾 - 皇家禁衛軍 (Dreadlord)", file: "char_luciel_dl.png", bg: "#fce4ec", border: "#880e4f" }
+  // 1. 艾索德 (Elsword)
+  elsword_lk: { name: "⚔️ 艾索德 - 領主騎士 (LK)", file: "char_elsword_lk.png", bg: "#ffebee", border: "#c62828" },
+  elsword_rs: { name: "🔥 艾索德 - 符文殺手 (RS)", file: "char_elsword_rs.png", bg: "#fff3e0", border: "#e65100" },
+  elsword_is: { name: "🗡️ 艾索德 - 無盡之刃 (IS)", file: "char_elsword_is.png", bg: "#fce4ec", border: "#ad1457" },
+
+  // 2. 愛莎 (Aisha)
+  aisha_em:   { name: "❄️ 愛莎 - 元素導師 (EM)", file: "char_aisha_em.png", bg: "#e3f2fd", border: "#1565c0" },
+  aisha_vp:   { name: "🔮 愛莎 - 虛無公主 (VP)", file: "char_aisha_vp.png", bg: "#f3e5f5", border: "#6a1b9a" },
+  aisha_dw:   { name: "💫 愛莎 - 次元魔女 (DW)", file: "char_aisha_dw.png", bg: "#fce4ec", border: "#c2185b" },
+
+  // 3. 蕾娜 (Rena)
+  rena_ws:    { name: "🍃 蕾娜 - 風行者 (WS)", file: "char_rena_ws.png", bg: "#e8f5e9", border: "#2e7d32" },
+  rena_ga:    { name: "🏹 蕾娜 - 守護者 (GA)", file: "char_rena_ga.png", bg: "#f1f8e9", border: "#558b2f" },
+  rena_nw:    { name: "🌿 蕾娜 - 夜巡者 (NW)", file: "char_rena_nw.png", bg: "#e0f2f1", border: "#00695c" },
+
+  // 4. 雷文 (Raven)
+  raven_bm:   { name: "🗡️ 雷文 - 末日武者 (BM)", file: "char_raven_bm.png", bg: "#eceff1", border: "#37474f" },
+  raven_rf:   { name: "💥 雷文 - 狂鋒武者 (RF)", file: "char_raven_rf.png", bg: "#fbe9e7", border: "#bf360c" },
+  raven_vc:   { name: "🔥 雷文 - 末日誓言 (VC)", file: "char_raven_vc.png", bg: "#ffebee", border: "#b71c1c" },
+
+  // 5. 伊芙 (Eve)
+  eve_cn:     { name: "⚙️ 伊芙 - 復仇女神 (CN)", file: "char_eve_cn.png", bg: "#fce4ec", border: "#ad1457" },
+  eve_ce:     { name: "👑 伊芙 - 創造女帝 (CE)", file: "char_eve_ce.png", bg: "#ede7f6", border: "#4527a0" },
+  eve_cbs:    { name: "💠 伊芙 - 熾天女王 (CBS)", file: "char_eve_cbs.png", bg: "#e1f5fe", border: "#0277bd" },
+
+  // 6. 澄 (Chung)
+  chung_ip:   { name: "🛡️ 澄 - 鐵衛聖騎士 (IP)", file: "char_chung_ip.png", bg: "#e0f7fa", border: "#00838f" },
+  chung_dc:   { name: "🔫 澄 - 死亡追擊者 (DC)", file: "char_chung_dc.png", bg: "#e8eaf6", border: "#283593" },
+  chung_tt:   { name: "💣 澄 - 聖殿禁衛軍 (TT)", file: "char_chung_tt.png", bg: "#fff8e1", border: "#ff8f00" },
+
+  // 7. 艾拉 (Ara)
+  ara_sd:     { name: "🦊 艾拉 - 帝天 (SD)", file: "char_ara_sd.png", bg: "#fff8e1", border: "#ff8f00" },
+  ara_yr:     { name: "👻 艾拉 - 冥王 (YR)", file: "char_ara_yr.png", bg: "#f3e5f5", border: "#4a148c" },
+  ara_as:     { name: "⚡ 艾拉 - 修羅 (AS)", file: "char_ara_as.png", bg: "#e0f7fa", border: "#006064" },
+
+  // 8. 愛利西斯 (Elesis)
+  elesis_gm:  { name: "🚩 愛利西斯 - 帝國劍士 (GM)", file: "char_elesis_gm.png", bg: "#ffebee", border: "#b71c1c" },
+  elesis_bh:  { name: "🔥 愛利西斯 - 熾焰之心 (BH)", file: "char_elesis_bh.png", bg: "#fff3e0", border: "#d84315" },
+  elesis_ca:  { name: "🩸 愛利西斯 - 緋紅復仇者 (CA)", file: "char_elesis_ca.png", bg: "#fce4ec", border: "#880e4f" },
+
+  // 9. Add
+  add_lp:     { name: "⚡ Add - 狂噬者 (LP)", file: "char_add_lp.png", bg: "#ede7f6", border: "#512da8" },
+  add_mm:     { name: "🤖 Add - 瘋狂靈能者 (MM)", file: "char_add_mm.png", bg: "#e0f2f1", border: "#00695c" },
+  add_de:     { name: "⏳ Add - 狂襲者 (DE)", file: "char_add_de.png", bg: "#f3e5f5", border: "#6a1b9a" },
+
+  // 10. 露／希爾 (Lu/Ciel)
+  luciel_ch:  { name: "👑 露／希爾 - 千騎統帥 (Ch)", file: "char_luciel_ch.png", bg: "#e1f5fe", border: "#0277bd" },
+  luciel_dl:  { name: "🦇 露／希爾 - 皇家禁衛軍 (DL)", file: "char_luciel_dl.png", bg: "#fce4ec", border: "#880e4f" },
+  luciel_nb:  { name: "💎 露／希爾 - 魔界貴族 (NB)", file: "char_luciel_nb.png", bg: "#ede7f6", border: "#311b92" }
 };
 
 function getDefaultCharKey(jobStr) {
   const s = jobStr || "";
-  if (s.includes("愛莎")) return "aisha_vp";
-  if (s.includes("蕾娜")) return "rena_ga";
+  if (s.includes("愛莎")) return "aisha_em";
+  if (s.includes("蕾娜")) return "rena_ws";
   if (s.includes("雷文")) return "raven_bm";
   if (s.includes("伊芙")) return "eve_cn";
-  if (s.includes("澄"))   return "chung_dc";
+  if (s.includes("澄"))   return "chung_ip";
   if (s.includes("艾拉")) return "ara_sd";
-  if (s.includes("愛利西斯")) return "elesis_bh";
+  if (s.includes("愛利西斯")) return "elesis_gm";
   if (s.includes("Add"))  return "add_lp";
   if (s.includes("露"))   return "luciel_ch";
   return "elsword_lk";
@@ -85,7 +113,7 @@ function openWardrobeModal(curUser, onSaveCallback) {
   closeA.style.color = "#fff";
   closeA.onclick = () => mask.remove();
   const hTitle = document.createElement("span");
-  hTitle.textContent = "🖼️ 選擇《艾爾之光》代表職業立繪";
+  hTitle.textContent = "🖼️ 選擇《艾爾之光》代表職業立繪 (全30職)";
   head.append(hTitle, closeA);
 
   const body = document.createElement("div");
